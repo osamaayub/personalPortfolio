@@ -2,7 +2,7 @@
 
 import React from "react";
 import SectionHeading from "./section-heading";
-import { FaDatabase, FaMobileAlt, FaReact, FaServer, FaCode } from "react-icons/fa";
+import { FaDatabase, FaMobileAlt, FaReact, FaServer, FaCode, FaRobot, FaChartLine, FaGlobe, FaTools } from "react-icons/fa";
 import type { SectionsContent, ServicesContent } from "@/lib/content-schema";
 
 const serviceIcons = {
@@ -11,7 +11,13 @@ const serviceIcons = {
   mobile: FaMobileAlt,
   database: FaDatabase,
   code: FaCode,
+  ai: FaRobot,
+  dashboard: FaChartLine,
+  globe: FaGlobe,
+  tools: FaTools,
 } as const;
+
+const UPWORK_URL = "https://www.upwork.com/freelancers/~01c0c3cf471b66a427";
 import { useSectionInView } from "@/hooks/hooks";
 import { useActiveSectionContext } from "@/context/active-section-context";
 import { m } from "framer-motion";
@@ -60,18 +66,18 @@ const Services = ({ content, copy }: { content: ServicesContent; copy: SectionsC
               Web apps that think with AI
             </h3>
             <p className="mt-3 max-w-xl text-[15px] leading-7 text-white/70">
-              End-to-end product development — pixel-perfect React interfaces,
-              robust Node/Express APIs, and production AI features: GPT &amp;
-              Gemini integrations, RAG pipelines, chatbots, and workflow
-              automation.
+              I build complete products: React and Next.js interfaces, Node.js
+              APIs and databases, plus AI features that ship to real users,
+              like chat with your documents, support bots and smart
+              automations.
             </p>
 
             <ul className="mt-6 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
               {[
-                "LLM API integration (OpenAI, Gemini)",
-                "RAG & vector search pipelines",
-                "AI chatbots & copilots",
-                "Workflow & task automation",
+                "OpenAI & Claude API integration",
+                "Chat with your documents (RAG)",
+                "Streaming AI chatbots",
+                "Dashboards, MVPs & websites",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2 text-sm text-white/80">
                   <HiCheckCircle className="mt-0.5 shrink-0 text-base text-emerald-500" />
@@ -80,17 +86,28 @@ const Services = ({ content, copy }: { content: ServicesContent; copy: SectionsC
               ))}
             </ul>
 
-            <Link
-              href="#contact"
-              onClick={() => {
-                setActiveSection("Contact");
-                setTimeOfLastClick(Date.now());
-              }}
-              className="btn-shine group mt-8 inline-flex items-center gap-2 rounded-full bg-white px-7 py-3 text-sm font-semibold text-slate-900 transition-colors hover:bg-violet-600 hover:text-white"
-            >
-              Start your AI project
-              <BsArrowRight className="transition-transform group-hover:translate-x-1" />
-            </Link>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href={UPWORK_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-shine group inline-flex items-center gap-2 rounded-full bg-white px-7 py-3 text-sm font-semibold text-slate-900 transition-colors hover:bg-violet-600 hover:text-white"
+              >
+                Hire me on Upwork
+                <BsArrowRight className="transition-transform group-hover:translate-x-1" />
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+              <Link
+                href="#contact"
+                onClick={() => {
+                  setActiveSection("Contact");
+                  setTimeOfLastClick(Date.now());
+                }}
+                className="inline-flex items-center gap-2 rounded-full border border-white/25 px-7 py-3 text-sm font-semibold text-white transition-colors hover:border-white hover:bg-white/10"
+              >
+                Message me directly
+              </Link>
+            </div>
           </div>
 
           {/* AI code-window visual */}
@@ -111,20 +128,20 @@ const Services = ({ content, copy }: { content: ServicesContent; copy: SectionsC
                 <span className="text-amber-200">generate</span>
                 <span className="text-white/60">({"{"} prompt, context {"}"})</span>
               </p>
-              <p className="mt-1.5 text-white/40">{"// RAG pipeline · GPT-4o · Gemini"}</p>
+              <p className="mt-1.5 text-white/40">{"// RAG pipeline · answers with sources"}</p>
               <p className="mt-1.5">
                 <span className="text-fuchsia-300">return</span>{" "}
                 <span className="text-emerald-300">{"{ answer, citations }"}</span>
               </p>
             </div>
             <span className="animate-float absolute -bottom-4 -left-4 rounded-full border border-white/15 bg-[#2a2c36] px-3.5 py-1.5 text-xs font-semibold text-white/85 shadow-xl">
-              GPT-4o · Gemini · Vector DB
+              OpenAI · Claude · RAG
             </span>
           </div>
         </div>
       </m.aside>
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {content.items.map((service, index) => {
           const Icon = serviceIcons[service.icon];
 

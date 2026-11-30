@@ -4,7 +4,7 @@ import { z } from "zod";
 const s = (max: number) => z.string().trim().max(max);
 const req = (max: number) => s(max).min(1);
 
-export const serviceIcons = ["react", "server", "mobile", "database", "code"] as const;
+export const serviceIcons = ["react", "server", "mobile", "database", "code", "ai", "dashboard", "globe", "tools"] as const;
 
 export const contentSchemas = {
   profile: z.object({
@@ -157,31 +157,43 @@ export const defaultContent: SiteContent = {
   ],
   services: {
     intro:
-      "With 2+ years of professional experience, I bring strong full-stack skills in React, Next.js, Node.js, and MongoDB. Here’s how I can add value to your team.",
+      "The same services I offer on Upwork: full-stack web apps, AI features and the dashboards, APIs and websites around them. Fixed-price or hourly, with clear milestones and a working demo early.",
     items: [
       {
-        title: "Frontend development",
-        description: "Fast, accessible interfaces that match your brand and feel great on every screen size.",
-        highlights: ["React & Next.js", "Tailwind & motion", "Pixel-accurate UI"],
+        title: "AI & LLM integration",
+        description: "Add AI that actually helps your users: chat with your documents, support bots and smart features inside your existing app, with sources cited and costs kept under control.",
+        highlights: ["OpenAI & Claude APIs", "RAG over your docs", "Streaming chat UI", "Usage limits & cost control"],
+        icon: "ai",
+      },
+      {
+        title: "Full-stack web apps & MVPs",
+        description: "From idea to a live product: a Next.js app with sign-in, a database, payments-ready structure and a clean codebase your next developer will thank you for.",
+        highlights: ["Next.js & React", "Node.js & TypeScript", "Auth & user accounts", "Deployed on Vercel"],
         icon: "react",
       },
       {
-        title: "Backend & REST APIs",
-        description: "Reliable server logic and APIs your frontend (and future mobile apps) can trust.",
-        highlights: ["Node & Express", "JWT / OAuth", "Validation & error handling"],
+        title: "Admin dashboards & internal tools",
+        description: "Turn spreadsheets and manual work into a dashboard: KPIs, charts, searchable tables, filters, CSV export and role-based access.",
+        highlights: ["Charts & KPIs", "Tables with search & filters", "CSV export", "Role-based access"],
+        icon: "dashboard",
+      },
+      {
+        title: "Business websites & landing pages",
+        description: "Fast, mobile-first websites that rank and convert, with content you can update yourself. Ideal for startups, cafes, clinics and local businesses.",
+        highlights: ["Next.js & Tailwind", "SEO & Lighthouse 90+", "Contact & booking forms", "Easy content updates"],
+        icon: "globe",
+      },
+      {
+        title: "Backend, REST APIs & databases",
+        description: "Reliable APIs and data models your web and mobile apps can trust, with validation, authentication and tests.",
+        highlights: ["Node, Express & NestJS", "PostgreSQL & MongoDB", "JWT / OAuth", "Drizzle & Prisma"],
         icon: "server",
       },
       {
-        title: "Responsive design",
-        description: "Interfaces that adapt cleanly across mobile, tablet, and desktop without extra rework.",
-        highlights: ["Mobile-first layouts", "Cross-device testing", "Consistent UX at every breakpoint"],
-        icon: "mobile",
-      },
-      {
-        title: "Database & data modeling",
-        description: "Structured MongoDB schemas and queries that stay maintainable as your product grows.",
-        highlights: ["Schema design", "Indexing & performance", "Clean integrations"],
-        icon: "database",
+        title: "Bug fixes, speed & maintenance",
+        description: "Stuck with a broken build, slow pages or an app nobody wants to touch? I find the cause, fix it and leave the code easier to work on.",
+        highlights: ["React & Next.js fixes", "Performance tuning", "Upgrades & refactors", "Ongoing support"],
+        icon: "tools",
       },
     ],
   },
@@ -201,9 +213,9 @@ export const defaultContent: SiteContent = {
     services: {
       eyebrow: "What I do",
       title: "Services",
-      ctaTitle: "Let's Build Something Great Together",
+      ctaTitle: "Have a project in mind?",
       ctaText:
-        "Have an idea, startup, or business project in mind? I'm always excited to collaborate on building modern, scalable web applications that deliver real value. Let's discuss your goals and turn your vision into reality.",
+        "Tell me what you want to build or fix. I'll reply with a short plan, a timeline and a fixed price or hourly estimate. You can hire me here or through Upwork, whichever you prefer.",
       ctaButton: "Start a Conversation",
     },
     experience: { eyebrow: "Career", title: "My experience" },
