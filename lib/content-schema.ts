@@ -80,6 +80,15 @@ export const contentSchemas = {
 };
 
 export type SectionKey = keyof typeof contentSchemas;
+
+/**
+ * When the built-in defaults of a section are rewritten, list the date here.
+ * Copies saved from /admin before that date are ignored, so the new defaults show.
+ * Anything saved from /admin after the date wins again.
+ */
+export const defaultsChangedAt: Partial<Record<SectionKey, string>> = {
+  services: "2026-11-30T09:30:00Z", // Services aligned with the Upwork offer
+};
 export const sectionKeys = Object.keys(contentSchemas) as SectionKey[];
 
 export type Profile = z.infer<typeof contentSchemas.profile>;
