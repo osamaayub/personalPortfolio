@@ -2,6 +2,8 @@
 
 A Next.js 15 portfolio where **every section is editable from a private admin dashboard**. Content, projects, and contact messages live in MongoDB, so updating the site never needs a code change or a redeploy.
 
+**Live demo:** [osamaayubdev.vercel.app](https://osamaayubdev.vercel.app)
+
 ![Next.js](https://img.shields.io/badge/Next.js-15-000000?style=flat-square&logo=next.js)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-47A248?style=flat-square&logo=mongodb&logoColor=white)
