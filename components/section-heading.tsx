@@ -30,7 +30,7 @@ export default function SectionHeading({ children, subtitle, eyebrow }: SectionH
         <m.p
           variants={reveal}
           transition={{ type: "spring", stiffness: 120, damping: 20 }}
-          className="mb-3 flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-brand"
+          className="mb-4 inline-flex items-center gap-2.5 rounded-full border border-brand/20 bg-brand/[0.07] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-ink shadow-[0_0_24px_-6px_rgb(var(--brand)/0.5)] backdrop-blur"
         >
           <m.span
             aria-hidden="true"
@@ -59,7 +59,7 @@ export default function SectionHeading({ children, subtitle, eyebrow }: SectionH
       <m.h2
         variants={reveal}
         transition={{ type: "spring", stiffness: 110, damping: 20 }}
-        className="text-3xl font-semibold tracking-[-0.035em] sm:text-[2.6rem]"
+        className="text-gradient pb-1 text-3xl font-semibold tracking-[-0.03em] sm:text-5xl"
       >
         {children}
       </m.h2>

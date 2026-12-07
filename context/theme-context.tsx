@@ -18,7 +18,7 @@ const ThemeContext = createContext<ThemeContextType | null>(null);
 export default function ThemeContextProvider({
   children,
 }: ThemeContextProviderProps) {
-  const [theme, setTheme] = useState<Theme>("light");
+  const [theme, setTheme] = useState<Theme>("dark");
 
   const toggleTheme = () => {
     if (theme === "light") {
@@ -33,18 +33,9 @@ export default function ThemeContextProvider({
   };
 
   useEffect(() => {
-    // The inline script in the root layout already set the class before paint; sync state to it,
-    // and follow the OS setting until the visitor picks a theme explicitly.
+    // The inline script in the root layout already set the class before paint; sync state to it.
+    // Dark is the default; a visitor's own choice is kept in localStorage.
     setTheme(document.documentElement.classList.contains("dark") ? "dark" : "light");
-
-    const media = window.matchMedia("(prefers-color-scheme: dark)");
-    const onChange = (e: MediaQueryListEvent) => {
-      if (window.localStorage.getItem("theme")) return;
-      document.documentElement.classList.toggle("dark", e.matches);
-      setTheme(e.matches ? "dark" : "light");
-    };
-    media.addEventListener("change", onChange);
-    return () => media.removeEventListener("change", onChange);
   }, []);
 
   return (

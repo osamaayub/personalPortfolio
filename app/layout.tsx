@@ -1,6 +1,6 @@
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Space_Grotesk } from "next/font/google";
 import ThemeContextProvider from "@/context/theme-context";
 import { Toaster } from "react-hot-toast";
 import MotionProvider from "@/components/motion-provider";
@@ -8,6 +8,7 @@ import { getContent } from "@/lib/content";
 import { siteUrl } from "@/lib/site";
 
 const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
+const display = Space_Grotesk({ subsets: ["latin"], display: "swap", variable: "--font-display", weight: ["500", "600", "700"] });
 
 export async function generateMetadata(): Promise<Metadata> {
   const { profile, skills } = await getContent();
@@ -44,13 +45,14 @@ export async function generateMetadata(): Promise<Metadata> {
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#f9f9f7" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f1013" },
+    { media: "(prefers-color-scheme: dark)", color: "#06070d" },
   ],
   colorScheme: "light dark",
 };
 
 // Runs before first paint so dark-mode visitors never see a light flash.
-const themeScript = `try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}`;
+// Dark is the default look; visitors who pick light keep it.
+const themeScript = `try{if(localStorage.getItem("theme")!=="light")document.documentElement.classList.add("dark")}catch(e){document.documentElement.classList.add("dark")}`;
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const { profile } = await getContent();
@@ -80,7 +82,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   };
 
   return (
-    <html lang="en" className={`${inter.variable} !scroll-smooth`} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${display.variable} !scroll-smooth`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script

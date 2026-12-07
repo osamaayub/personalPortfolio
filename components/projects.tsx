@@ -25,7 +25,7 @@ export default function Projects({
     <section
       ref={ref}
       id="projects"
-      className="mb-32 w-full max-w-6xl scroll-mt-28 rounded-[2rem] border border-brand/10 bg-brand-soft/35 p-5 sm:mb-40 sm:p-8 lg:p-10 dark:border-transparent dark:bg-transparent dark:p-0"
+      className="mb-32 w-full max-w-6xl scroll-mt-28 sm:mb-40"
     >
       <m.div
         initial={reduceMotion ? false : { opacity: 0, y: 20 }}
@@ -52,8 +52,8 @@ export default function Projects({
               onClick={() => setTab(t.id)}
               className={`inline-flex min-h-10 items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
                 active
-                  ? "border-ink bg-ink text-canvas"
-                  : "border-line bg-white text-ink-muted hover:border-brand/40 hover:text-brand-ink dark:bg-surface"
+                  ? "border-transparent bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 text-white shadow-[0_8px_24px_-8px_rgb(124_58_237/0.7)]"
+                  : "border-line bg-surface/70 text-ink-muted backdrop-blur hover:border-brand/40 hover:text-brand-ink dark:border-white/10"
               }`}
             >
               {t.label}
