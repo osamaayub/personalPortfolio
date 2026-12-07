@@ -1,4 +1,5 @@
 import { links } from "@/data/data";
+import type { ProjectCategory } from "@/lib/project-category";
 
 export type SectionName = (typeof links)[number]["name"];
 
@@ -12,4 +13,5 @@ export type PublicProject = {
   url: string;
   github: string;
   featured: boolean;
+  category: ProjectCategory;
 };

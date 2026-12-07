@@ -2,9 +2,10 @@
 
 import Image from 'next/image';
 import type { PublicProject } from '@/lib/types';
+import { CATEGORY_LABEL } from '@/lib/project-category';
 import { m, useReducedMotion, useSpring } from 'framer-motion';
 
-const Project = ({ title, description, tags, image, url, github, index }: PublicProject & { index: number }) => {
+const Project = ({ title, description, tags, image, url, github, category, index }: PublicProject & { index: number }) => {
   const reduceMotion = useReducedMotion();
   const rotateX = useSpring(0, { stiffness: 180, damping: 24 });
   const rotateY = useSpring(0, { stiffness: 180, damping: 24 });
@@ -77,6 +78,17 @@ const Project = ({ title, description, tags, image, url, github, index }: Public
             </div>
           )}
         </m.div>
+        <span
+          className={`absolute left-3 top-3 z-10 rounded-full px-2.5 py-1 text-[11px] font-semibold shadow-sm ${
+            category === 'fullstack-ai'
+              ? 'bg-gradient-to-r from-indigo-600 to-fuchsia-600 text-white'
+              : category === 'ai'
+                ? 'bg-fuchsia-600 text-white'
+                : 'bg-white/90 text-ink dark:bg-surface/90'
+          }`}
+        >
+          {CATEGORY_LABEL[category]}
+        </span>
         <div aria-hidden='true' className='pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100' />
         <div aria-hidden='true' className='pointer-events-none absolute -inset-y-1/2 left-[-45%] w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent opacity-0 motion-safe:transition-[left,opacity] motion-safe:duration-700 motion-safe:group-hover:left-[120%] motion-safe:group-hover:opacity-100' />
       </div>
@@ -158,7 +170,7 @@ const Project = ({ title, description, tags, image, url, github, index }: Public
         <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-white/10 blur-3xl" />
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/60">
-            Project
+            {CATEGORY_LABEL[category]} project
           </p>
           <h3 className="mt-2 text-2xl font-bold leading-tight tracking-tight text-white">
             {title}

@@ -9,6 +9,8 @@ const projectSchema = new Schema(
     url: { type: String, default: "", trim: true },
     github: { type: String, default: "", trim: true },
     featured: { type: Boolean, default: false },
+    // "" means: work it out from the tags (see lib/project-category.ts)
+    category: { type: String, enum: ["", "fullstack", "ai", "fullstack-ai"], default: "" },
     order: { type: Number, default: 0 },
   },
   { timestamps: true },

@@ -4,6 +4,7 @@ import PulseDashboard from '@/public/pulse-dashboard.jpg';
 import PrepWise from "@/public/PrepWise.png";
 import Favicon from "@/public/Equigenix.png";
 import HLMS from "@/public/HLMS.png";
+import FitScore from "@/public/fitscore.jpg";
 
 export const links = [
   { name: 'Home', hash: '#home' },
@@ -16,6 +17,15 @@ export const links = [
 ] as const;
 
 export const pinnedProjects = [
+  {
+    title: 'FitScore: AI Resume Matcher',
+    description: 'Scores a resume against a job post out of 100, and every point is backed by an exact quote from the resume. LangChain extracts the requirements, hybrid RAG (pgvector plus keyword ranking) finds the evidence, invented quotes are rejected, and the score is computed in code. Secured with Vercel OIDC tokens and atomic daily limits.',
+    tags: ['FastAPI', 'LangChain', 'RAG', 'pgvector', 'PostgreSQL', 'Next.js', 'Groq'],
+    imageUrl: FitScore,
+    url: 'https://fitscore-navy.vercel.app',
+    github: 'https://github.com/osamaayub/fitscore',
+    category: 'fullstack-ai',
+  },
   {
     title: 'Pulse Dashboard',
     description: 'A full-stack commerce dashboard for tracking revenue, orders, customers, products, and inventory. Includes interactive reports, searchable order management, CSV exports, and an audit log.',

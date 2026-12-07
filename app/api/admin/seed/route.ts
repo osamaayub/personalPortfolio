@@ -15,6 +15,7 @@ const imagePaths: Record<string, string> = {
   EQUIGENIX: "/Equigenix.png",
   Portfolio: "/3dportfolio.png",
   "AI Powered Interviewer": "/PrepWise.png",
+  "FitScore: AI Resume Matcher": "/fitscore.jpg",
 };
 
 export async function POST() {
@@ -32,6 +33,7 @@ export async function POST() {
       url: p.url,
       github: p.github,
       featured: i === 0,
+      category: "category" in p ? p.category : "",
       order: i,
     })),
   );
