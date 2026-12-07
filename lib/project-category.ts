@@ -7,11 +7,12 @@ export const CATEGORY_LABEL: Record<ProjectCategory, string> = {
   "fullstack-ai": "Full-Stack & AI",
 };
 
-/** Filter tabs shown above the project grid. Every project sits under exactly one of the two category tabs. */
+/** Filter tabs shown above the project grid. Every project sits under exactly one of the two category tabs:
+ *  AI holds anything with an AI feature (including "Full-Stack & AI" projects), Full-Stack holds the rest. */
 export const PROJECT_TABS = [
   { id: "all", label: "All" },
   { id: "fullstack", label: "Full-Stack" },
-  { id: "fullstack-ai", label: "Full-Stack & AI" },
+  { id: "ai", label: "AI" },
 ] as const;
 export type ProjectTab = (typeof PROJECT_TABS)[number]["id"];
 
