@@ -73,8 +73,8 @@ const Header = ({ name }: { name: string }) => {
   const barClass = clsx(
     'fixed inset-x-0 z-[2] mx-auto w-[calc(100%-1.5rem)] rounded-2xl border transition-all duration-300',
     scrolled
-      ? 'border-line bg-surface/90 shadow-card backdrop-blur-xl'
-      : 'border-line/70 bg-surface/75 shadow-none backdrop-blur-xl',
+      ? 'border-line bg-surface/80 shadow-[0_8px_32px_-12px_rgb(var(--brand)/0.35)] backdrop-blur-2xl dark:border-white/10 dark:bg-surface/60'
+      : 'border-line/70 bg-surface/60 shadow-none backdrop-blur-xl dark:border-white/[0.06] dark:bg-surface/30',
   );
 
   return (
@@ -119,7 +119,7 @@ const Header = ({ name }: { name: string }) => {
                       {active && (
                         <m.span
                           layoutId="activeSection"
-                          className="absolute inset-0 -z-10 rounded-full bg-brand-soft"
+                          className="absolute inset-0 -z-10 rounded-full border border-brand/25 bg-brand/[0.12] shadow-[0_0_18px_-4px_rgb(var(--brand)/0.6)]"
                           transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                         />
                       )}
@@ -135,7 +135,7 @@ const Header = ({ name }: { name: string }) => {
             <Link
               href="#contact"
               onClick={() => go('Contact')}
-              className="btn-shine group flex h-10 items-center gap-2 rounded-full bg-ink px-5 text-sm font-medium text-canvas transition-colors hover:bg-brand"
+              className="btn-glow group flex h-10 items-center gap-2 rounded-full px-5 text-sm font-medium transition-all"
             >
               Let&apos;s talk
               <BsArrowRight className="transition-transform group-hover:translate-x-0.5" />

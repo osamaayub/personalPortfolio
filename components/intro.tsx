@@ -24,7 +24,7 @@ const Intro = ({ profile, chips = [] }: { profile: Profile; chips?: readonly str
     "btn-shine flex h-14 items-center justify-center gap-2 rounded-full px-7 font-medium transition-colors duration-300";
 
   const socialButton =
-    "flex h-12 w-12 items-center justify-center rounded-full border border-line bg-surface text-ink-muted transition-all duration-300 hover:-translate-y-0.5 hover:border-brand/40 hover:text-brand";
+    "flex h-12 w-12 items-center justify-center rounded-full border border-line bg-surface/70 text-ink-muted backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-brand/50 hover:text-brand hover:shadow-[0_0_24px_-4px_rgb(var(--brand)/0.6)] dark:border-white/10";
 
   const itemVariants = {
     hidden: { opacity: 0, y: 16, scale: 0.96 },
@@ -45,6 +45,7 @@ const Intro = ({ profile, chips = [] }: { profile: Profile; chips?: readonly str
     >
       {/* Profile Image */}
       <div className="relative flex justify-center xl:absolute xl:right-4 xl:top-1/2 xl:w-[35%] xl:-translate-y-1/2">
+        <div aria-hidden="true" className="animate-float absolute inset-[8%] -z-10 rounded-full bg-gradient-to-tr from-indigo-600/40 via-violet-600/30 to-fuchsia-500/40 blur-3xl xl:rounded-[3rem]" />
         <m.div
           initial={reduceMotion ? false : { opacity: 0, y: 28, scale: 0.94 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -59,10 +60,10 @@ const Intro = ({ profile, chips = [] }: { profile: Profile; chips?: readonly str
             {/* Orbiting conic-gradient arc */}
             <div
               aria-hidden="true"
-              className="animate-spin-slow absolute -inset-2.5 rounded-full opacity-70 blur-[3px] xl:-inset-3 xl:rounded-[2.2rem]"
+              className="ring-orbit absolute -inset-2.5 rounded-full opacity-90 blur-[2px] xl:-inset-3 xl:rounded-[2.2rem]"
               style={{
                 background:
-                  "conic-gradient(from 0deg, transparent 0deg, transparent 250deg, rgb(var(--brand) / 0.65) 310deg, transparent 360deg)",
+                  "conic-gradient(from var(--angle, 0deg), transparent 0deg, transparent 200deg, rgb(99 102 241 / 0.95) 260deg, rgb(217 70 239 / 0.95) 320deg, transparent 360deg)",
                 WebkitMask: "linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)",
                 WebkitMaskComposite: "xor",
                 maskComposite: "exclude",
@@ -130,7 +131,7 @@ const Intro = ({ profile, chips = [] }: { profile: Profile; chips?: readonly str
 
       {/* Heading */}
       <m.h1
-        className="mt-8 max-w-4xl text-4xl font-medium leading-[1.08] tracking-[-0.045em] sm:text-6xl xl:mt-6 xl:text-[4rem]"
+        className="mt-8 max-w-4xl text-[2.6rem] font-semibold leading-[1.04] tracking-[-0.04em] sm:text-6xl xl:mt-6 xl:text-[4.6rem]"
         initial={reduceMotion ? false : { opacity: 0, y: 28 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ type: "spring", stiffness: 100, damping: 20, delay: 0.1 }}
@@ -146,7 +147,7 @@ const Intro = ({ profile, chips = [] }: { profile: Profile; chips?: readonly str
               {index > 0 && ' '}
               <m.span
                 aria-hidden="true"
-                className="animate-gradient inline-block bg-gradient-to-r from-indigo-600 via-fuchsia-500 to-indigo-600 bg-clip-text font-bold text-transparent dark:from-indigo-300 dark:via-fuchsia-300 dark:to-indigo-300"
+                className="text-gradient-brand inline-block font-bold drop-shadow-[0_0_28px_rgb(168_85_247/0.35)]"
                 initial={reduceMotion ? false : { opacity: 0, y: 24, rotate: -4 }}
                 animate={{ opacity: 1, y: 0, rotate: 0 }}
                 transition={{ type: "spring", stiffness: 150, damping: 18, delay: 0.25 + index * 0.12 }}
@@ -201,7 +202,7 @@ const Intro = ({ profile, chips = [] }: { profile: Profile; chips?: readonly str
             setActiveSection("Contact");
             setTimeOfLastClick(Date.now());
           }}
-          className={`${primaryButton} group bg-ink text-canvas shadow-card transition-all hover:-translate-y-0.5 hover:bg-brand`}
+          className={`${primaryButton} btn-glow group transition-all hover:-translate-y-0.5`}
         >
           Contact Me
           <BsArrowRight className="transition-transform group-hover:translate-x-1" />
@@ -211,7 +212,7 @@ const Intro = ({ profile, chips = [] }: { profile: Profile; chips?: readonly str
           {...buttonMotion}
           href={profile.cvUrl}
           download
-          className="flex h-12 items-center justify-center gap-2 rounded-full border border-line bg-surface px-5 text-sm font-medium text-ink transition-all duration-300 hover:-translate-y-0.5 hover:border-brand/40 hover:bg-surface-2"
+          className="flex h-12 items-center justify-center gap-2 rounded-full border border-line bg-surface/70 px-5 text-sm font-medium text-ink backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-brand/50 hover:shadow-[0_0_24px_-6px_rgb(var(--brand)/0.6)] dark:border-white/10"
         >
           Download CV
           <HiDownload className="text-lg" />
@@ -242,7 +243,7 @@ const Intro = ({ profile, chips = [] }: { profile: Profile; chips?: readonly str
 
       {/* Stats */}
       <m.dl
-        className="mt-12 grid w-full max-w-2xl grid-cols-2 border-y border-line sm:grid-cols-4"
+        className="mt-12 grid w-full max-w-2xl grid-cols-2 gap-3 sm:grid-cols-4"
         initial={reduceMotion ? false : "hidden"}
         whileInView="visible"
         viewport={{ once: true, amount: 0.3 }}
@@ -254,9 +255,9 @@ const Intro = ({ profile, chips = [] }: { profile: Profile; chips?: readonly str
             variants={itemVariants}
             whileHover={reduceMotion ? undefined : { y: -3 }}
             transition={{ type: "spring", stiffness: 250, damping: 20 }}
-            className="px-4 py-4 sm:border-r sm:border-line sm:last:border-r-0"
+            className="card glow-border px-4 py-4 text-left"
           >
-            <dd className="text-2xl font-semibold tracking-tight text-ink">
+            <dd className="font-display text-gradient-brand text-2xl font-bold tracking-tight">
               {stat.value}
             </dd>
             <dt className="mt-1 text-xs text-ink-muted">{stat.label}</dt>

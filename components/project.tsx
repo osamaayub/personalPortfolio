@@ -26,7 +26,7 @@ const Project = ({ title, description, tags, image, url, github, category, index
         rotateY: reduceMotion ? 0 : rotateY,
         transformPerspective: 1200,
       }}
-      className="group relative flex h-full min-w-0 flex-col overflow-hidden rounded-[1.4rem] border border-[#e4e2dc] bg-white shadow-[0_8px_24px_-16px_rgba(29,30,34,0.28)] transition-[box-shadow,border-color,transform] duration-300 group-hover:border-brand/30 group-hover:shadow-card-hover dark:border-line dark:bg-surface dark:shadow-card md:min-h-[30rem]"
+      className="group relative flex h-full min-w-0 flex-col overflow-hidden rounded-[1.4rem] border border-line bg-surface/85 shadow-card backdrop-blur-xl transition-[box-shadow,border-color,transform] duration-300 hover:border-brand/40 hover:shadow-[0_24px_60px_-20px_rgb(var(--brand)/0.5)] dark:border-white/[0.07] dark:bg-surface/55 md:min-h-[30rem]"
       onPointerMove={(event) => {
         if (reduceMotion || event.pointerType !== 'mouse') return;
         const bounds = event.currentTarget.getBoundingClientRect();
@@ -51,7 +51,7 @@ const Project = ({ title, description, tags, image, url, github, category, index
         className="flex h-full w-full min-w-0 flex-col"
         style={{ backfaceVisibility: "hidden" }}
       >
-      <div className="relative aspect-[16/9] shrink-0 overflow-hidden border-b border-line bg-[#efeee9] dark:bg-surface-2">
+      <div className="relative aspect-[16/9] shrink-0 overflow-hidden border-b border-line bg-surface-2 dark:border-white/[0.06]">
         <m.div
           initial={reduceMotion ? false : { scale: 1.12 }}
           whileInView={{ scale: 1 }}
@@ -102,7 +102,7 @@ const Project = ({ title, description, tags, image, url, github, category, index
           {tags.map((tag) => (
             <li
               key={tag}
-              className='rounded-full border border-brand/10 bg-[#f4f2ff] px-2.5 py-1 text-[11px] font-medium text-[#5145a4] dark:border-brand/15 dark:bg-brand-soft dark:text-brand-ink'
+              className='rounded-full border border-brand/15 bg-brand-soft px-2.5 py-1 text-[11px] font-medium text-brand-ink'
             >
               {tag}
             </li>
@@ -116,7 +116,7 @@ const Project = ({ title, description, tags, image, url, github, category, index
               target='_blank'
               rel='noopener noreferrer'
               aria-label={`View ${title} live demo (opens in a new tab)`}
-              className='btn-shine inline-flex min-h-10 items-center gap-2 rounded-full bg-ink px-4 py-2 font-medium text-canvas transition-colors hover:bg-brand'
+              className='btn-glow inline-flex min-h-10 items-center gap-2 rounded-full px-4 py-2 font-medium transition-all'
             >
               <svg
                 xmlns='http://www.w3.org/2000/svg'
