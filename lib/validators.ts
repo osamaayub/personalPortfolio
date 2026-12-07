@@ -23,6 +23,7 @@ export const projectSchema = z.object({
   url: optionalUrl,
   github: optionalUrl,
   featured: z.boolean().default(false),
+  category: z.enum(["", "fullstack", "ai", "fullstack-ai"]).default(""),
   order: z.number().int().min(0).max(9999).default(0),
 });
 

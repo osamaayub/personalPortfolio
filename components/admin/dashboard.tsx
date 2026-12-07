@@ -25,6 +25,7 @@ type Project = {
   url: string;
   github: string;
   featured: boolean;
+  category?: "" | "fullstack" | "ai" | "fullstack-ai";
   order: number;
 };
 
@@ -38,6 +39,7 @@ const emptyDraft: Draft = {
   url: "",
   github: "",
   featured: false,
+  category: "",
   order: 0,
 };
 
@@ -123,6 +125,7 @@ export default function Dashboard({ dbConfigured }: { dbConfigured: boolean }) {
       url: draft.url,
       github: draft.github,
       featured: draft.featured,
+      category: draft.category ?? "",
       order: Number(draft.order) || 0,
     };
     try {
@@ -312,6 +315,12 @@ export default function Dashboard({ dbConfigured }: { dbConfigured: boolean }) {
             <input className={field} placeholder="Image URL or /path in public" value={draft.image} onChange={(e) => setDraft({ ...draft, image: e.target.value })} />
             <input className={field} placeholder="Live URL" value={draft.url} onChange={(e) => setDraft({ ...draft, url: e.target.value })} />
             <input className={field} placeholder="GitHub URL" value={draft.github} onChange={(e) => setDraft({ ...draft, github: e.target.value })} />
+            <select className={field} aria-label="Category" value={draft.category ?? ""} onChange={(e) => setDraft({ ...draft, category: e.target.value as Draft["category"] })}>
+              <option value="">Category: automatic (from tags)</option>
+              <option value="fullstack">Full-Stack</option>
+              <option value="ai">AI</option>
+              <option value="fullstack-ai">Full-Stack &amp; AI</option>
+            </select>
             <div className="flex items-center gap-4">
               <label className="flex items-center gap-2 text-sm">
                 <input type="checkbox" checked={draft.featured} onChange={(e) => setDraft({ ...draft, featured: e.target.checked })} />

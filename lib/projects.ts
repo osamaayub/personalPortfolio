@@ -4,6 +4,7 @@ import { connectDb, isDbConfigured } from "@/lib/db";
 import { ProjectModel } from "@/models/project";
 import { createLogger } from "@/lib/logger";
 import type { PublicProject } from "@/lib/types";
+import { resolveCategory } from "@/lib/project-category";
 
 const log = createLogger("projects");
 
@@ -20,6 +21,7 @@ const toPublicProject = (
   url: project.url,
   github: project.github,
   featured,
+  category: resolveCategory(project.tags, "category" in project ? project.category : undefined),
 });
 
 const staticProjects = (): PublicProject[] =>
@@ -59,6 +61,7 @@ export const getProjects = cache(async (): Promise<PublicProject[]> => {
       url: d.url ?? "",
       github: d.github ?? "",
       featured: Boolean(d.featured),
+      category: resolveCategory(d.tags ?? [], d.category),
     }));
     return [...storedProjects, ...missingPinnedProjects(storedProjects)];
   } catch (err) {
