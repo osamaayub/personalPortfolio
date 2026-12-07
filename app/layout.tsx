@@ -1,6 +1,7 @@
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import ThemeContextProvider from "@/context/theme-context";
 import { Toaster } from "react-hot-toast";
 import MotionProvider from "@/components/motion-provider";
@@ -8,7 +9,8 @@ import { getContent } from "@/lib/content";
 import { siteUrl } from "@/lib/site";
 
 const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
-const display = Space_Grotesk({ subsets: ["latin"], display: "swap", variable: "--font-display", weight: ["500", "600", "700"] });
+// Bundled (SIL Open Font License, see app/fonts) so the build never depends on fetching it from Google.
+const display = localFont({ src: "./fonts/SpaceGrotesk-Variable.woff2", variable: "--font-display", display: "swap", weight: "300 700" });
 
 export async function generateMetadata(): Promise<Metadata> {
   const { profile, skills } = await getContent();
