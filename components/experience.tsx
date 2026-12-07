@@ -62,16 +62,15 @@ const Experience = ({ items, copy }: { items: ExperienceItem[]; copy: SectionsCo
                   )}
                 </div>
 
-                <Tilt className="h-full">
+                {/* The grid places this wrapper, so the left/right column goes here (not on the card inside). */}
+                <Tilt className={`h-full ${onRight ? "md:col-start-2" : "md:col-start-1"}`}>
                 <m.article
                   initial={reduceMotion ? false : { opacity: 0, x: onRight ? 48 : -48 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true, margin: "-60px" }}
                   transition={{ type: "spring", stiffness: 90, damping: 20 }}
                   whileHover={reduceMotion ? undefined : { y: -4 }}
-                  className={`spotlight card-interactive relative p-6 ${
-                    onRight ? "md:col-start-2" : "md:col-start-1 md:row-start-1"
-                  }`}
+                  className="spotlight card-interactive relative h-full p-6"
                 >
                   <span className="inline-block rounded-full bg-brand-soft px-3 py-1 text-xs font-semibold text-brand-ink">
                     {item.date}
