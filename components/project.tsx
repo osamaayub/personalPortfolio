@@ -15,18 +15,27 @@ const Project = ({ title, description, tags, image, url, github, category, index
     rotateY.set(0);
   };
 
+  // Each card floats on its own slow rhythm so the grid never moves in lockstep.
+  const floatStyle = {
+    animationDuration: `${6 + (index % 3) * 0.9}s`,
+    animationDelay: `${-((index * 1.7) % 6)}s`,
+  };
+
   return (
+    <div className="card-float relative h-full" style={floatStyle}>
+    {/* Soft shadow on the "floor" that shrinks as the card rises */}
+    <div aria-hidden="true" className="card-float-shadow pointer-events-none absolute -bottom-5 left-[14%] h-6 w-[72%] rounded-[50%] bg-brand/50 blur-xl dark:bg-fuchsia-500/35" style={floatStyle} />
     <m.article
-      initial={reduceMotion ? false : { opacity: 0, y: 32 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={reduceMotion ? false : { opacity: 0, y: 56, scale: 0.94 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.18, margin: '0px 0px -40px 0px' }}
-      transition={{ type: 'spring', stiffness: 100, damping: 20, delay: (index % 3) * 0.09 }}
+      transition={{ type: 'spring', stiffness: 90, damping: 16, mass: 0.9, delay: (index % 3) * 0.12 }}
       style={{
         rotateX: reduceMotion ? 0 : rotateX,
         rotateY: reduceMotion ? 0 : rotateY,
         transformPerspective: 1200,
       }}
-      className="group relative flex h-full min-w-0 flex-col overflow-hidden rounded-[1.4rem] border border-line bg-surface/85 shadow-card backdrop-blur-xl transition-[box-shadow,border-color,transform] duration-300 hover:border-brand/40 hover:shadow-[0_24px_60px_-20px_rgb(var(--brand)/0.5)] dark:border-white/[0.07] dark:bg-surface/55 md:min-h-[30rem]"
+      className="glow-border group relative flex h-full min-w-0 flex-col overflow-hidden rounded-[1.4rem] border border-line bg-surface/85 shadow-card backdrop-blur-xl transition-[box-shadow,border-color,transform] duration-300 hover:border-brand/40 hover:shadow-[0_24px_60px_-20px_rgb(var(--brand)/0.5)] dark:border-white/[0.07] dark:bg-surface/55 md:min-h-[30rem]"
       onPointerMove={(event) => {
         if (reduceMotion || event.pointerType !== 'mouse') return;
         const bounds = event.currentTarget.getBoundingClientRect();
@@ -35,7 +44,7 @@ const Project = ({ title, description, tags, image, url, github, category, index
       }}
       onPointerLeave={resetTilt}
       onPointerCancel={resetTilt}
-      whileHover={reduceMotion ? undefined : { y: -4 }}
+      whileHover={reduceMotion ? undefined : { y: -8, scale: 1.015 }}
     >
       {/* Flip container: rotates 180° on X so the card turns over on hover/tap. */}
       <m.div
@@ -241,6 +250,7 @@ const Project = ({ title, description, tags, image, url, github, category, index
       </div>
       </m.div>
     </m.article>
+    </div>
   );
 };
 

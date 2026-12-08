@@ -364,3 +364,39 @@ h1, h2, h3 {
     animation: none !important;
   }
 }
+
+/* Project cards: slow idle float with a matching floor shadow. Pauses while hovered so tilt and flip stay steady. */
+@keyframes card-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -12px, 0); }
+}
+
+@keyframes card-float-shadow {
+  0%, 100% { transform: scaleX(1); opacity: 0.7; }
+  50% { transform: scaleX(0.78); opacity: 0.35; }
+}
+
+.card-float {
+  animation: card-float 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.card-float-shadow {
+  animation-name: card-float-shadow;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.card-float:hover,
+.card-float:focus-within,
+.card-float:hover > .card-float-shadow,
+.card-float:focus-within > .card-float-shadow {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-float,
+  .card-float-shadow {
+    animation: none !important;
+  }
+}

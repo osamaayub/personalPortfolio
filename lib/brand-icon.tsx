@@ -1,16 +1,7 @@
 import { ImageResponse } from "next/og";
-import { getContent } from "@/lib/content";
 
-/** Monogram tile shared by the favicon and the Apple touch icon. */
+/** The "</>" brand tile, shared by the favicon and the Apple touch icon. Matches public/logo.svg. */
 export async function brandIcon(px: number, radiusRatio: number) {
-  const { profile } = await getContent();
-  const initials = profile.name
-    .split(" ")
-    .map((w) => w[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
-
   const radius = px * radiusRatio;
 
   return new ImageResponse(
@@ -36,28 +27,14 @@ export async function brandIcon(px: number, radiusRatio: number) {
             right: 0,
             height: "55%",
             borderRadius: radius ? `${radius}px ${radius}px 40% 40%` : 0,
-            background: "linear-gradient(180deg, rgba(255,255,255,0.28), rgba(255,255,255,0))",
+            background: "linear-gradient(180deg, rgba(255,255,255,0.22), rgba(255,255,255,0))",
           }}
         />
-        {/* Inner ring + monogram */}
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            width: "74%",
-            height: "74%",
-            borderRadius: "24%",
-            border: `${Math.max(2, px * 0.012)}px solid rgba(255,255,255,0.35)`,
-            background: "rgba(255,255,255,0.1)",
-            color: "#fff",
-            fontSize: px * 0.36,
-            fontWeight: 800,
-            letterSpacing: -px * 0.02,
-          }}
-        >
-          {initials}
-        </div>
+        <svg width={px * 0.78} height={px * 0.78} viewBox="0 0 64 64">
+          <path d="M24 18 L14 32 L24 46" fill="none" stroke="#ffffff" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M40 18 L50 32 L40 46" fill="none" stroke="#ffffff" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+          <line x1="37" y1="22" x2="27" y2="42" stroke="#ffffff" strokeWidth="4.5" strokeLinecap="round" />
+        </svg>
       </div>
     ),
     { width: px, height: px },
