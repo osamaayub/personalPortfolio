@@ -5,6 +5,7 @@ import PrepWise from "@/public/PrepWise.png";
 import Favicon from "@/public/Equigenix.png";
 import HLMS from "@/public/HLMS.png";
 import FitScore from "@/public/fitscore.jpg";
+import ApplyPilot from "@/public/applypilot.jpg";
 
 export const links = [
   { name: 'Home', hash: '#home' },
@@ -17,6 +18,15 @@ export const links = [
 ] as const;
 
 export const pinnedProjects = [
+  {
+    title: 'ApplyPilot: AI Job Application Agent',
+    description: 'An AI agent that runs my job search every day. It pulls about 1,000 jobs a day from remote job boards and company career pages, scores each one against my resume with an LLM, writes a cover letter and a tailored resume that are checked against my real experience, finds the hiring email on the employer\'s own site, and can send applications by email within a daily cap. FastAPI backend in clean layers, Next.js frontend, PostgreSQL on Neon, scheduled runs with Vercel Cron, owner-only sign-in with scrypt password hashes and hashed session tokens.',
+    tags: ['FastAPI', 'LangChain', 'Groq', 'PostgreSQL', 'Next.js', 'TypeScript', 'Vercel Cron'],
+    imageUrl: ApplyPilot,
+    url: 'https://applypilot-osamaayub.vercel.app',
+    github: 'https://github.com/osamaayub/applypilot',
+    category: 'fullstack-ai',
+  },
   {
     title: 'FitScore: AI Resume Matcher',
     description: 'Scores a resume against a job post out of 100, and every point is backed by an exact quote from the resume. LangChain extracts the requirements, hybrid RAG (pgvector plus keyword ranking) finds the evidence, invented quotes are rejected, and the score is computed in code. Secured with Vercel OIDC tokens and atomic daily limits.',

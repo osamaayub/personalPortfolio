@@ -16,6 +16,7 @@ const imagePaths: Record<string, string> = {
   Portfolio: "/3dportfolio.png",
   "AI Powered Interviewer": "/PrepWise.png",
   "FitScore: AI Resume Matcher": "/fitscore.jpg",
+  "ApplyPilot: AI Job Application Agent": "/applypilot.jpg",
 };
 
 export async function POST() {
