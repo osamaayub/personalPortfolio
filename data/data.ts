@@ -6,6 +6,7 @@ import Favicon from "@/public/Equigenix.png";
 import HLMS from "@/public/HLMS.png";
 import FitScore from "@/public/fitscore.jpg";
 import ApplyPilot from "@/public/applypilot.jpg";
+import FasanaCafe from "@/public/fasana-cafe.jpg";
 
 export const links = [
   { name: 'Home', hash: '#home' },
@@ -43,6 +44,15 @@ export const pinnedProjects = [
     imageUrl: PulseDashboard,
     url: 'https://pulse-dashboard-ecru-rho.vercel.app',
     github: 'https://github.com/osamaayub/pulse-dashboard',
+  },
+  {
+    title: 'Fasana Café: Website and Table Booking',
+    description: 'Website, table booking and admin panel for Fasana Café, a book-themed café in Bahria Town, Lahore. Guests browse the menu, book a table, get email confirmations and manage their bookings from an account. Staff edit every page and handle bookings and messages in the admin panel, so nothing needs a developer to change. Built with Next.js 16 Server Actions, PostgreSQL with Prisma 7, in-house auth with hashed sessions and Google or GitHub sign-in, and zod validation with rate limits on every form.',
+    tags: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'Tailwind CSS', 'Server Actions'],
+    imageUrl: FasanaCafe,
+    url: 'https://fasana-cafe-ten.vercel.app',
+    github: 'https://github.com/osamaayub/fasana-cafe',
+    category: 'fullstack',
   },
 ] as const;
 
