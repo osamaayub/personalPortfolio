@@ -17,6 +17,8 @@ const imagePaths: Record<string, string> = {
   "AI Powered Interviewer": "/PrepWise.png",
   "FitScore: AI Resume Matcher": "/fitscore.jpg",
   "ApplyPilot: AI Job Application Agent": "/applypilot.jpg",
+  "PostPilot: AI LinkedIn Post Writer": "/postpilot.jpg",
+  "DocChat: Chat With Your PDF": "/docchat.jpg",
   "Fasana Café: Website and Table Booking": "/fasana-cafe.jpg",
 };
 
