@@ -46,12 +46,12 @@ const Project = ({ title, description, tags, image, url, github, category, index
       onPointerCancel={resetTilt}
       whileHover={reduceMotion ? undefined : { y: -8, scale: 1.015 }}
     >
-      {/* Flip container: rotates 180° on X so the card turns over on hover/tap. */}
+      {/* Flip container: rotates 180° on X so the card turns over on hover. No tap-to-flip:
+          on phones it turned the card away from its image whenever a finger rested on it. */}
       <m.div
         className="relative h-full w-full min-w-0"
         initial={false}
         whileHover={reduceMotion ? undefined : { rotateX: 180 }}
-        whileTap={reduceMotion ? undefined : { rotateX: 180 }}
         transition={{ type: "spring", stiffness: 140, damping: 20 }}
         style={{ transformStyle: "preserve-3d", transformPerspective: 1200 }}
       >
@@ -167,9 +167,10 @@ const Project = ({ title, description, tags, image, url, github, category, index
       </div>
       </div>
 
-      {/* Back face — revealed when the card flips over */}
+      {/* Back face — revealed when the card flips over. Not rendered on touch screens, which
+          never flip, so it can't cover the front in browsers with weak 3D support. */}
       <div
-        className="absolute inset-0 flex flex-col justify-between overflow-hidden p-6"
+        className="absolute inset-0 flex flex-col justify-between overflow-hidden p-6 [@media(hover:none)]:hidden"
         style={{
           backfaceVisibility: "hidden",
           transform: "rotateX(180deg)",
