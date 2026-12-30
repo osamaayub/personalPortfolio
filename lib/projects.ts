@@ -1,5 +1,5 @@
 import { cache } from "react";
-import { pinnedProjects, projectsData } from "@/data/data";
+import { pinnedProjects, projectsData, retiredProjectTitles } from "@/data/data";
 import { connectDb, isDbConfigured } from "@/lib/db";
 import { ProjectModel } from "@/models/project";
 import { createLogger } from "@/lib/logger";
@@ -52,7 +52,9 @@ export const getProjects = cache(async (): Promise<PublicProject[]> => {
     await connectDb();
     const docs = await ProjectModel.find().sort({ order: 1, createdAt: -1 }).lean();
     if (docs.length === 0) return staticProjects();
-    const storedProjects = docs.map((d) => ({
+    const storedProjects = docs
+      .filter((d) => !retiredProjectTitles.includes(d.title))
+      .map((d) => ({
       id: String(d._id),
       title: d.title,
       description: d.description,
@@ -63,7 +65,8 @@ export const getProjects = cache(async (): Promise<PublicProject[]> => {
       featured: Boolean(d.featured),
       category: resolveCategory(d.tags ?? [], d.category),
     }));
-    return [...storedProjects, ...missingPinnedProjects(storedProjects)];
+    // Newest AI projects first, then the older stored ones.
+    return [...missingPinnedProjects(storedProjects), ...storedProjects];
   } catch (err) {
     log.error("Loading projects failed, using static data", err);
     return staticProjects();

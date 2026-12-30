@@ -87,7 +87,11 @@ export type SectionKey = keyof typeof contentSchemas;
  * Anything saved from /admin after the date wins again.
  */
 export const defaultsChangedAt: Partial<Record<SectionKey, string>> = {
-  services: "2026-11-30T09:30:00Z", // Services aligned with the Upwork offer
+  services: "2026-12-30T12:00:00Z", // Backend highlights match the real stack (no NestJS)
+  profile: "2026-12-30T12:00:00Z", // Honest experience wording, new LinkedIn URL, no past employer as current
+  about: "2026-12-30T12:00:00Z", // Experience wording and Python/AI focus
+  skills: "2026-12-30T12:00:00Z", // Python, FastAPI, Django REST Framework, Gemini, Vapi
+  experience: "2026-12-30T12:00:00Z", // Titles match LinkedIn; IIFATECH added; real results
 };
 export const sectionKeys = Object.keys(contentSchemas) as SectionKey[];
 
@@ -103,27 +107,27 @@ export type SiteContent = { [K in SectionKey]: z.infer<(typeof contentSchemas)[K
 export const defaultContent: SiteContent = {
   profile: {
     name: "Osama Ayub",
-    title: "Software Engineer",
-    company: "Cogilent Solutions",
-    tagline: "with 2+ years of experience specializing in React, Next.js, Node.js & TypeScript.",
+    title: "Full-Stack Software Engineer",
+    company: "",
+    tagline: "with nearly 2 years of experience building React, Next.js, Node.js and Python (FastAPI) apps with AI features.",
     location: "Lahore, Pakistan",
     email: "osama.ayubwebdev@gmail.com",
-    linkedin: "https://www.linkedin.com/in/osama-ayub8889993755979/",
+    linkedin: "https://www.linkedin.com/in/osama-ayub/",
     github: "https://github.com/osamaayub",
     cvUrl: "/CV.pdf",
     availability: "Open to new opportunities",
     roles: ["scalable web apps", "clean REST APIs", "polished interfaces", "full-stack products"],
     stats: [
-      { value: "2+", label: "Years experience" },
-      { value: "5+", label: "Products shipped" },
-      { value: "MERN", label: "Core stack" },
+      { value: "Nearly 2", label: "Years experience" },
+      { value: "10+", label: "Products shipped" },
+      { value: "Next.js", label: "Core stack" },
       { value: "PK", label: "Lahore, Pakistan" },
     ],
   },
   about: {
     paragraphs: [
-      "I’m a **Full-Stack Software Engineer** with **2+ years of professional experience** building scalable web applications. I specialize in the MERN stack, Next.js, and TypeScript, with a focus on performance, clean code, and intuitive user experiences.",
-      "At **Cogilent Solutions, SensViz, and Narsun Studios**, I’ve built REST APIs, secure authentication, and responsive interfaces for enterprise applications and AI-powered platforms. I enjoy turning complex problems into practical solutions.",
+      "I’m a **Full-Stack Software Engineer** with **nearly 2 years of professional experience** building production web applications with React, Next.js, Node.js and TypeScript, plus Python (FastAPI) and LLM features such as RAG and AI agents.",
+      "As a freelancer on Upwork and at **SensViz, Cogilent Solutions, IIFA TECH and Narsun Studios**, I’ve built REST APIs, role-based authentication and fast, responsive interfaces for multi-role assessment and recruitment platforms. Lately I build AI products end to end, like ApplyPilot, FitScore and DocChat below.",
       "Outside of coding, I enjoy gaming, movies, and time with friends, along with **learning new technologies**.",
     ],
     highlights: [
@@ -136,7 +140,7 @@ export const defaultContent: SiteContent = {
     {
       title: "Languages",
       blurb: "Core languages I write daily",
-      skills: ["JavaScript (ES6+)", "TypeScript", "SQL", "HTML5", "CSS3"],
+      skills: ["TypeScript", "JavaScript (ES6+)", "Python", "SQL", "HTML5", "CSS3"],
     },
     {
       title: "Frontend",
@@ -146,7 +150,7 @@ export const defaultContent: SiteContent = {
     {
       title: "Backend",
       blurb: "Reliable APIs and auth",
-      skills: ["Node.js", "Express.js", "REST APIs", "JWT", "OAuth2", "Clerk RBAC", "Server Actions"],
+      skills: ["Node.js", "Express.js", "FastAPI", "Django REST Framework", "REST APIs", "JWT", "OAuth2", "Clerk RBAC", "Server Actions"],
     },
     {
       title: "Databases",
@@ -156,7 +160,7 @@ export const defaultContent: SiteContent = {
     {
       title: "DevOps & AI",
       blurb: "Shipping and LLM integrations",
-      skills: ["Docker", "AWS (EC2, S3)", "CI/CD", "Jest", "OpenAI", "Anthropic", "RAG", "LangChain", "Pinecone"],
+      skills: ["Docker", "AWS (EC2, S3)", "CI/CD", "Jest", "OpenAI", "Anthropic", "Google Gemini", "RAG", "LangChain", "Pinecone", "Vapi"],
     },
     {
       title: "Tools",
@@ -195,7 +199,7 @@ export const defaultContent: SiteContent = {
       {
         title: "Backend, REST APIs & databases",
         description: "Reliable APIs and data models your web and mobile apps can trust, with validation, authentication and tests.",
-        highlights: ["Node, Express & NestJS", "PostgreSQL & MongoDB", "JWT / OAuth", "Drizzle & Prisma"],
+        highlights: ["Node.js, Express & FastAPI", "PostgreSQL & MongoDB", "JWT / OAuth", "Drizzle & Prisma"],
         icon: "server",
       },
       {
@@ -238,10 +242,18 @@ export const defaultContent: SiteContent = {
   },
   experience: [
     {
+      title: "Freelance Full-Stack Software Engineer",
+      location: "Upwork, Remote",
+      description:
+        "Independent full-stack engineer delivering web applications and AI features for startups, agencies and small businesses: full-stack apps and SaaS MVPs with React, Next.js, Node.js, PostgreSQL and MongoDB; LLM features such as chat assistants, document Q&A and content generation with the OpenAI and Gemini APIs; authentication and role-based access; and deployment to Vercel and AWS with documentation and handover.",
+      date: "Oct 2026 - Present",
+      logo: "",
+    },
+    {
       title: "Associate Software Engineer",
       location: "SensViz, Lahore, PK",
       description:
-        "Built and maintained full-stack web products on the MERN stack. Delivered REST APIs, MongoDB data models, and responsive React interfaces. Collaborated on production features with attention to performance, code quality, and clear UI/UX. Worked in an agile environment to deliver features on time and meet project milestones.",
+        "Full-stack engineer on EquiJudge, a role-based SaaS platform that Arabian horse judges and show organizers use to train, test and evaluate judging performance (500+ users). Led the TypeScript redesign of the Settings page and Sidebar (40% fewer navigation complaints), refactored category switching with React Hooks (30% faster page refresh), built a sortable, filterable Test Library over 1,200+ records (50% faster lookups) and introduced Jest testing (20% fewer post-release defects). Also delivered a lead management platform connecting barbershops with hair transplant clinics.",
       date: "Aug 2025 - Jul 2026",
       logo: "/sensviz.jpeg",
     },
@@ -249,15 +261,23 @@ export const defaultContent: SiteContent = {
       title: "Software Engineer",
       location: "Cogilent Solutions, Islamabad, PK",
       description:
-        "Full-stack development focusing on scalable web applications. Worked on enterprise-level projects using React, Node.js, and modern JavaScript frameworks. Contributed to system architecture, API development, and performance optimization. Collaborated with cross-functional teams to deliver high-quality software solutions that meet business requirements and user needs.",
+        "Software engineer on BrightSpyre, a Next.js recruitment portal with 1,000+ monthly active users. Restructured the Next.js architecture (20% longer sessions), added Clerk role-based access control (30% fewer unauthorized requests) and cut the bundle by 25% with code splitting and lazy loading, raising Lighthouse performance by 18 points.",
       date: "Feb 2025 - Jan 2026",
       logo: "/cogilent.jpeg",
     },
     {
-      title: "MERN Stack Developer",
+      title: "Full-Stack Developer Intern",
+      location: "IIFA TECH, Lahore, PK",
+      description:
+        "Built a full-stack, responsive job portal in an 8-week Agile sprint with React, Node.js, Express and MongoDB, handling 200+ candidate applications. Added JWT authentication and server-side validation for the REST APIs, cutting authentication errors by 25%.",
+      date: "Aug 2024 - Oct 2024",
+      logo: "/Ifatech.jpeg",
+    },
+    {
+      title: "Frontend Developer Intern",
       location: "Narsun Studios, Lahore, PK",
       description:
-        "Worked across the stack on web applications using React, Node.js, Express, and MongoDB. Gained solid full-stack delivery experience in an agile team environment, developing complete features from database design to frontend implementation. Contributed to project planning and code reviews while learning industry best practices.",
+        "Frontend developer intern on a MERN stack product team, delivering features in agile sprints. Built features with React, Node.js, Express and MongoDB, connected MongoDB data models to Express APIs and React screens, and took part in sprint planning and code reviews.",
       date: "Jan 2024 - Apr 2024",
       logo: "/Narsun.jpeg",
     },
