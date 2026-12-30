@@ -1,9 +1,6 @@
-import portfolio from '@/public/3dportfolio.png';
 import DevFlow from '@/public/devflow.png';
 import PulseDashboard from '@/public/pulse-dashboard.jpg';
 import PrepWise from "@/public/PrepWise.png";
-import Favicon from "@/public/Equigenix.png";
-import HLMS from "@/public/HLMS.png";
 import FitScore from "@/public/fitscore.jpg";
 import ApplyPilot from "@/public/applypilot.jpg";
 import FasanaCafe from "@/public/fasana-cafe.jpg";
@@ -19,6 +16,13 @@ export const links = [
   { name: 'Experience', hash: '#experience' },
   { name: 'Contact', hash: '#contact' },
 ] as const;
+
+/**
+ * Titles hidden from the site even if they are still stored in MongoDB.
+ * EquiJudge (Equigenix) and the lead management system were SensViz company work:
+ * they are described under the SensViz role instead of as personal projects.
+ */
+export const retiredProjectTitles = ['EQUIGENIX', 'Hair Transplant Management System', 'Portfolio'];
 
 export const pinnedProjects = [
   {
@@ -77,6 +81,7 @@ export const pinnedProjects = [
 ] as const;
 
 export const projectsData = [
+  ...pinnedProjects,
   {
     title: 'DevFlow',
     description: 'A community-driven platform for developers to ask questions, share answers, and explore topics. Discover discussions through tags, save useful knowledge in collections, and connect with the developer community.',
@@ -86,30 +91,6 @@ export const projectsData = [
     github: 'https://github.com/osamaayub/DevFlow',
   },
   {
-    title: 'Hair Transplant Management System',
-    description: 'Full-stack web application for managing hair transplant clinics. Features include patient registration, appointment scheduling, treatment tracking, and inventory management with an intuitive interface for clinic staff.',
-    tags: ['React', 'Node.js', 'Express', 'MongoDB', 'TypeScript'],
-    imageUrl: HLMS,
-    url: '',
-    github: '',
-  },
-  {
-    title: 'EQUIGENIX',
-    description: 'Web platform for Arabian horse judges to train, test, and analyze their performance in show competitions. Built with full-stack technologies for real-time performance tracking.',
-    tags: ['React', 'Node.js', 'TypeScript', 'MongoDB', 'Express', 'AWS'],
-    imageUrl: Favicon,
-    url: 'https://app.staging.equijudge.ai/',
-    github: ''
-  },
-  {
-    title: 'Portfolio',
-    description: 'Interactive portfolio website built with Three.js and Framer Motion to showcase software development work with engaging 3D animations and smooth transitions.',
-    tags: ['React', 'TypeScript', 'Tailwind CSS', 'Three.js', 'Framer Motion'],
-    imageUrl: portfolio,
-    url: 'https://osamaayubportfoliowebsite.netlify.app/',
-    github: 'https://github.com/osamaayub/3D-Developer-Portfolio',
-  },
-  {
     title: 'AI Powered Interviewer',
     description: 'AI-powered interview preparation platform that simulates real-world interview scenarios with voice interaction and provides automated feedback using Google Gemini and Vapi.',
     tags: ['Next.js', 'Vapi', 'Google Gemini', 'Tailwind CSS', 'Firebase'],
@@ -117,5 +98,4 @@ export const projectsData = [
     url: 'https://interview-preparation-psi-rosy.vercel.app/sign-in',
     github: 'https://github.com/osamaayub/Interview-Preparation',
   },
-  ...pinnedProjects,
 ] as const;
