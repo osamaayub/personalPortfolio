@@ -50,11 +50,9 @@ html {
   color-scheme: dark;
 }
 
-/* One family, two widths: headings use Archivo's expanded cut, body text its normal one. */
 h1,
 h2,
 h3 {
-  font-stretch: 112%;
   text-wrap: balance;
 }
 
@@ -75,6 +73,21 @@ h3 {
 
   .card {
     @apply rounded-xl border border-line bg-surface;
+  }
+
+  .card-hover {
+    @apply card transition-[border-color,box-shadow] duration-200 hover:border-brand/50 hover:shadow-card;
+  }
+
+  .chip {
+    @apply rounded-md bg-surface-2 px-2.5 py-1 text-[13px] font-medium text-ink-muted;
+  }
+
+  /* The portrait's own blue and red backdrop light, spilling softly onto the page around it. */
+  .hero-light {
+    background:
+      radial-gradient(34rem 17rem at 84% 50%, rgb(36 87 214 / 0.3), transparent 70%),
+      radial-gradient(20rem 13rem at 60% 60%, rgb(158 32 40 / 0.14), transparent 70%);
   }
 
   .btn {
