@@ -67,11 +67,11 @@ const Header = ({ name }: { name: string }) => {
       {/* Desktop */}
       <div
         className={clsx(
-          'fixed inset-x-0 top-0 z-[2] hidden border-b bg-canvas transition-colors duration-200 lg:block',
-          scrolled ? 'border-line' : 'border-transparent',
+          'fixed inset-x-0 top-4 z-[2] mx-auto hidden w-[calc(100%-4rem)] max-w-[68rem] rounded-full border bg-surface/75 backdrop-blur-xl transition-[border-color,box-shadow] duration-200 lg:block',
+          scrolled ? 'border-line shadow-card' : 'border-line/60',
         )}
       >
-        <div className="wrap flex h-16 items-center justify-between gap-4">
+        <div className="flex h-16 items-center justify-between gap-4 pl-5 pr-3">
           {logo}
 
           <nav aria-label="Primary">
@@ -93,7 +93,7 @@ const Header = ({ name }: { name: string }) => {
                       {active && (
                         <m.span
                           layoutId="activeSection"
-                          className="absolute inset-x-3.5 -bottom-1 h-0.5 bg-brand"
+                          className="absolute inset-0 -z-10 rounded-full bg-surface-2"
                           transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                         />
                       )}
@@ -109,7 +109,7 @@ const Header = ({ name }: { name: string }) => {
             <Link
               href="#contact"
               onClick={() => go('Contact')}
-              className="flex h-10 items-center rounded-md bg-action px-5 text-sm font-semibold text-white transition-colors hover:bg-action/85"
+              className="btn-primary min-h-10 px-5 text-sm"
             >
               Let&apos;s talk
             </Link>
@@ -119,7 +119,7 @@ const Header = ({ name }: { name: string }) => {
 
       {/* Mobile / tablet */}
       <div
-        className="fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+0.75rem)] z-[2] mx-auto w-[calc(100%-1.5rem)] max-w-md rounded-xl border border-line bg-surface shadow-card lg:hidden"
+        className="fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+0.75rem)] z-[2] mx-auto w-[calc(100%-1.5rem)] max-w-md rounded-full border border-line bg-surface/90 shadow-card backdrop-blur-xl lg:hidden"
       >
         <div className="flex h-14 items-center justify-between px-3">
           {logo}

@@ -26,7 +26,7 @@ export default function StatusScreen({ code, title, message, children }: StatusS
 }
 
 export const primaryAction =
-  "inline-flex h-11 items-center justify-center rounded-md bg-action px-6 text-sm font-semibold text-white transition-colors hover:bg-action/85";
+  "inline-flex h-11 items-center justify-center rounded-full bg-action px-6 text-sm font-semibold text-white transition-colors hover:bg-action/85";
 
 export const secondaryAction =
-  "inline-flex h-11 items-center justify-center rounded-md border border-line bg-surface px-6 text-sm font-medium text-ink transition-colors hover:bg-surface-2";
+  "inline-flex h-11 items-center justify-center rounded-full border border-line bg-surface px-6 text-sm font-medium text-ink transition-colors hover:bg-surface-2";

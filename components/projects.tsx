@@ -8,6 +8,12 @@ import type { PublicProject } from "@/lib/types";
 import type { SectionsContent } from "@/lib/content-schema";
 import { PROJECT_TABS, inTab, type ProjectTab } from "@/lib/project-category";
 
+const tileSize = (index: number, total: number) => {
+  if (index === 0 || (index === total - 1 && index % 2 === 1)) return "full" as const;
+  // Rows of two: 7 + 5 columns, then 5 + 7.
+  return [1, 0].includes(index % 4) ? ("wide" as const) : ("narrow" as const);
+};
+
 export default function Projects({
   projects,
   copy,
@@ -25,7 +31,7 @@ export default function Projects({
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading subtitle={copy.subtitle}>{copy.title}</SectionHeading>
 
-          <div role="group" aria-label="Filter projects" className="flex shrink-0 gap-1 self-start rounded-lg bg-surface-2 p-1 lg:self-auto">
+          <div role="group" aria-label="Filter projects" className="flex shrink-0 gap-1 self-start rounded-full border border-line bg-surface p-1 lg:self-auto">
             {PROJECT_TABS.map((t) => {
               const count = projects.filter((p) => inTab(p.category, t.id)).length;
               const active = tab === t.id;
@@ -36,7 +42,7 @@ export default function Projects({
                   aria-pressed={active}
                   aria-controls="projects-grid"
                   onClick={() => setTab(t.id)}
-                  className={`min-h-11 rounded-md px-4 text-sm font-semibold transition-colors ${
+                  className={`min-h-11 rounded-full px-5 text-sm font-semibold transition-colors ${
                     active ? "bg-action text-white" : "text-ink-muted hover:text-ink"
                   }`}
                 >
@@ -47,10 +53,10 @@ export default function Projects({
           </div>
         </div>
 
-        {/* The first project gets the full width; so does the last when it would sit alone in its row. */}
-        <div id="projects-grid" className="mt-10 grid gap-6 md:grid-cols-2">
+        {/* Full-width tile first, then rows of two with alternating widths; a project left alone in its row goes full width. */}
+        <div id="projects-grid" className="mt-10 grid gap-4 lg:grid-cols-12">
           {shown.map((project, index) => (
-            <Project key={project.id} {...project} lead={index === 0 || (index === shown.length - 1 && index % 2 === 1)} />
+            <Project key={project.id} {...project} index={index} size={tileSize(index, shown.length)} />
           ))}
         </div>
       </div>
