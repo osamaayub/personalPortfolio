@@ -13,7 +13,12 @@ const archivo = localFont({
   variable: "--font-archivo",
   display: "swap",
   weight: "100 900",
-  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
+});
+const bricolage = localFont({
+  src: "./fonts/BricolageGrotesque-Variable.woff2",
+  variable: "--font-display",
+  display: "swap",
+  weight: "200 800",
 });
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -50,8 +55,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f4f7fc" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b1528" },
+    { media: "(prefers-color-scheme: light)", color: "#f5f6fc" },
+    { media: "(prefers-color-scheme: dark)", color: "#070a16" },
   ],
   colorScheme: "light dark",
 };
@@ -88,7 +93,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   };
 
   return (
-    <html lang="en" className={`${archivo.variable} !scroll-smooth`} suppressHydrationWarning>
+    <html lang="en" className={`${archivo.variable} ${bricolage.variable} !scroll-smooth`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script

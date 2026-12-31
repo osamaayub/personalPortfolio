@@ -9,8 +9,8 @@ export default async function manifest(): Promise<MetadataRoute.Manifest> {
     description: profile.tagline,
     start_url: "/",
     display: "standalone",
-    background_color: "#0b1528",
-    theme_color: "#0b1528",
+    background_color: "#070a16",
+    theme_color: "#070a16",
     icons: [
       { src: "/icon", sizes: "512x512", type: "image/png" },
       { src: "/apple-icon", sizes: "180x180", type: "image/png" },
