@@ -1,30 +1,26 @@
 "use client";
 
 import React, { useState } from "react";
-import { m, useReducedMotion } from "framer-motion";
 import toast from "react-hot-toast";
 import SectionHeading from "./section-heading";
 import SubmitBtn from "./submit-btn";
 import { useSectionInView } from "@/hooks/hooks";
-import { HiCheckCircle, HiMail, HiLocationMarker, HiClock } from "react-icons/hi";
-import { BsLinkedin } from "react-icons/bs";
-import { FaGithub } from "react-icons/fa";
+import { HiCheckCircle } from "react-icons/hi";
 import type { Profile, SectionsContent } from "@/lib/content-schema";
 
 const MAX_MESSAGE = 5000;
 
 const inputClass =
-  "rounded-xl border border-line bg-surface-2/50 px-4 text-ink placeholder:text-ink-subtle transition-all focus:border-brand focus:bg-surface focus:outline-none focus:ring-4 focus:ring-brand/15";
+  "rounded-md border border-ink-subtle/60 bg-canvas px-4 text-ink placeholder:text-ink-subtle transition-colors focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/40";
 
 const Contact = ({ profile, copy }: { profile: Profile; copy: SectionsContent["contact"] }) => {
   const info = [
-    { icon: HiMail, label: "Email", value: profile.email, href: `mailto:${profile.email}` },
-    { icon: HiLocationMarker, label: "Based in", value: profile.location },
-    { icon: HiClock, label: "Response time", value: copy.responseTime },
+    { label: "Email", value: profile.email, href: `mailto:${profile.email}` },
+    { label: "Based in", value: profile.location },
+    { label: "Response time", value: copy.responseTime },
   ] as const;
 
   const { ref } = useSectionInView("Contact");
-  const reduceMotion = useReducedMotion();
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
   const [length, setLength] = useState(0);
@@ -61,86 +57,42 @@ const Contact = ({ profile, copy }: { profile: Profile; copy: SectionsContent["c
   };
 
   return (
-    <section id="contact" ref={ref} className="mb-20 w-full max-w-5xl scroll-mt-28 sm:mb-28">
-      <SectionHeading eyebrow={copy.eyebrow} subtitle={copy.subtitle}>
-        {copy.title}
-      </SectionHeading>
+    <section id="contact" ref={ref} className="w-full py-20 sm:py-28">
+      <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+        <div>
+          <SectionHeading subtitle={copy.subtitle}>{copy.title}</SectionHeading>
 
-      <div className="grid gap-6 lg:grid-cols-5">
-        <m.aside
-          initial={reduceMotion ? false : { opacity: 0, x: -32 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 0.6 }}
-          className="relative overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#1d1e22] p-8 text-white shadow-card lg:col-span-2"
-        >
-          <div aria-hidden="true" className="animate-float pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-brand/25 blur-3xl" />
-          <div
-            aria-hidden="true"
-            className="animate-float pointer-events-none absolute -bottom-24 -left-14 h-52 w-52 rounded-full bg-fuchsia-400/20 blur-3xl"
-            style={{ animationDelay: "1.8s" }}
-          />
-          <h3 className="relative text-2xl font-semibold">Contact information</h3>
-          <p className="relative mt-2 text-white/70">Prefer email? I read every message.</p>
-
-          <ul className="relative mt-8 space-y-5">
+          <dl className="mt-10 space-y-5">
             {info.map((item) => (
-              <li key={item.label} className="flex items-start gap-4">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15">
-                  <item.icon className="text-xl" aria-hidden="true" />
-                </span>
-                <div className="min-w-0">
-                  <p className="text-xs uppercase tracking-wider text-white/55">{item.label}</p>
+              <div key={item.label}>
+                <dt className="text-sm text-ink-muted">{item.label}</dt>
+                <dd className="text-lg font-semibold">
                   {"href" in item ? (
-                    <a href={item.href} className="break-all font-medium underline-offset-4 hover:underline">
+                    <a href={item.href} className="text-link break-all">
                       {item.value}
                     </a>
                   ) : (
-                    <p className="font-medium">{item.value}</p>
+                    item.value
                   )}
-                </div>
-              </li>
+                </dd>
+              </div>
             ))}
-          </ul>
+          </dl>
 
-          <div className="relative mt-8 flex gap-3">
-            <a
-              href={profile.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/10 transition hover:-translate-y-1 hover:bg-white/20"
-            >
-              <BsLinkedin />
+          <div className="mt-8 flex gap-6">
+            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="text-link">
+              LinkedIn
             </a>
-            <a
-              href={profile.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub"
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/10 transition hover:-translate-y-1 hover:bg-white/20"
-            >
-              <FaGithub />
+            <a href={profile.github} target="_blank" rel="noopener noreferrer" className="text-link">
+              GitHub
             </a>
           </div>
-        </m.aside>
+        </div>
 
-        <m.div
-          initial={reduceMotion ? false : { opacity: 0, x: 32 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 0.6 }}
-          className="card p-6 sm:p-8 lg:col-span-3"
-        >
+        <div className="card relative p-6 sm:p-8">
           {sent ? (
             <div role="status" className="flex h-full flex-col items-center justify-center py-10 text-center">
-              <m.div
-                initial={reduceMotion ? false : { scale: 0 }}
-                animate={{ scale: 1 }}
-                transition={{ type: "spring", stiffness: 260, damping: 14 }}
-              >
-                <HiCheckCircle className="text-6xl text-emerald-500" />
-              </m.div>
+              <HiCheckCircle className="text-6xl text-emerald-500" />
               <p className="mt-3 text-xl font-semibold">Thanks, your message is in.</p>
               <p className="mt-1 text-ink-muted">I usually reply within a day or two.</p>
               <button
@@ -216,7 +168,7 @@ const Contact = ({ profile, copy }: { profile: Profile; copy: SectionsContent["c
               <SubmitBtn disabled={submitting} />
             </form>
           )}
-        </m.div>
+        </div>
       </div>
     </section>
   );

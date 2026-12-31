@@ -13,7 +13,7 @@ export default function StatusScreen({ code, title, message, children }: StatusS
     <main className="flex min-h-screen items-center justify-center px-4 py-16">
       <div className="card w-full max-w-md px-8 py-12 text-center">
         {code && (
-          <p className="bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-6xl font-bold tracking-tight text-transparent dark:from-indigo-300 dark:to-purple-300">
+          <p className="text-6xl font-bold tracking-tight text-brand">
             {code}
           </p>
         )}
@@ -26,7 +26,7 @@ export default function StatusScreen({ code, title, message, children }: StatusS
 }
 
 export const primaryAction =
-  "inline-flex h-11 items-center justify-center rounded-full bg-indigo-600 px-6 text-sm font-medium text-white shadow-lg shadow-indigo-500/25 transition-colors hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-400";
+  "inline-flex h-11 items-center justify-center rounded-md bg-action px-6 text-sm font-semibold text-white transition-colors hover:bg-action/85";
 
 export const secondaryAction =
-  "inline-flex h-11 items-center justify-center rounded-full border border-line bg-surface px-6 text-sm font-medium text-ink transition-colors hover:bg-surface-2";
+  "inline-flex h-11 items-center justify-center rounded-md border border-line bg-surface px-6 text-sm font-medium text-ink transition-colors hover:bg-surface-2";

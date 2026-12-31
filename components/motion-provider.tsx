@@ -40,7 +40,7 @@ export default function MotionProvider({ children }: { children: React.ReactNode
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.5, opacity: 0 }}
             transition={{ type: "spring", stiffness: 320, damping: 22 }}
-            className="fixed bottom-6 right-6 z-[999] hidden h-12 w-12 items-center justify-center rounded-full border border-line bg-surface/90 text-ink-muted shadow-card backdrop-blur-md transition-colors hover:border-brand/40 hover:text-brand hover:shadow-card-hover lg:flex"
+            className="fixed bottom-6 right-6 z-[999] hidden h-12 w-12 items-center justify-center rounded-full border border-line bg-surface/90 text-ink-muted transition-colors hover:text-brand lg:flex"
           >
             <svg viewBox="0 0 48 48" aria-hidden="true" className="absolute inset-0 h-full w-full -rotate-90">
               <circle
