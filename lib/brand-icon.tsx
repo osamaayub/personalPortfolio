@@ -14,22 +14,10 @@ export async function brandIcon(px: number, radiusRatio: number) {
           alignItems: "center",
           justifyContent: "center",
           borderRadius: radius,
-          background: "linear-gradient(135deg, #1e1b4b 0%, #4f46e5 40%, #7c3aed 70%, #a21caf 100%)",
+          background: "#2457d6",
           position: "relative",
         }}
       >
-        {/* Top sheen */}
-        <div
-          style={{
-            position: "absolute",
-            top: 0,
-            left: 0,
-            right: 0,
-            height: "55%",
-            borderRadius: radius ? `${radius}px ${radius}px 40% 40%` : 0,
-            background: "linear-gradient(180deg, rgba(255,255,255,0.22), rgba(255,255,255,0))",
-          }}
-        />
         <svg width={px * 0.78} height={px * 0.78} viewBox="0 0 64 64">
           <path d="M24 18 L14 32 L24 46" fill="none" stroke="#ffffff" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
           <path d="M40 18 L50 32 L40 46" fill="none" stroke="#ffffff" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />

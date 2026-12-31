@@ -42,18 +42,17 @@ export const contentSchemas = {
       .max(8),
   }),
   sections: z.object({
-    about: z.object({ eyebrow: s(40), title: req(100) }),
-    projects: z.object({ eyebrow: s(40), title: req(100), subtitle: s(300) }),
-    skills: z.object({ eyebrow: s(40), title: req(100), subtitle: s(300) }),
+    about: z.object({ title: req(100) }),
+    projects: z.object({ title: req(100), subtitle: s(300) }),
+    skills: z.object({ title: req(100), subtitle: s(300) }),
     services: z.object({
-      eyebrow: s(40),
       title: req(100),
       ctaTitle: req(100),
       ctaText: s(500),
       ctaButton: req(40),
     }),
-    experience: z.object({ eyebrow: s(40), title: req(100) }),
-    contact: z.object({ eyebrow: s(40), title: req(100), subtitle: s(300), responseTime: s(80) }),
+    experience: z.object({ title: req(100) }),
+    contact: z.object({ title: req(100), subtitle: s(300), responseTime: s(80) }),
     footer: z.object({ text: s(300) }),
   }),
   experience: z
@@ -211,29 +210,25 @@ export const defaultContent: SiteContent = {
     ],
   },
   sections: {
-    about: { eyebrow: "About", title: "Engineering with care" },
+    about: { title: "Engineering with care" },
     projects: {
-      eyebrow: "Selected work",
       title: "Ideas turned into experiences",
       subtitle:
         "A collection of full-stack products, thoughtful interfaces, and real-world solutions. Explore the experience or dive into the code.",
     },
     skills: {
-      eyebrow: "Toolbox",
       title: "My skills",
       subtitle: "The tools I use to turn complex problems into simple, dependable experiences.",
     },
     services: {
-      eyebrow: "What I do",
       title: "Services",
       ctaTitle: "Have a project in mind?",
       ctaText:
         "Tell me what you want to build or fix. I'll reply with a short plan, a timeline and a fixed price or hourly estimate. You can hire me here or through Upwork, whichever you prefer.",
       ctaButton: "Start a Conversation",
     },
-    experience: { eyebrow: "Career", title: "My experience" },
+    experience: { title: "My experience" },
     contact: {
-      eyebrow: "Get in touch",
       title: "Let's work together",
       subtitle: "Have a project, an idea, or a role in mind? Send a message and let's talk.",
       responseTime: "Usually within a day or two",
