@@ -235,44 +235,65 @@ export const defaultContent: SiteContent = {
     },
     footer: { text: "Built with Next.js (App Router), TypeScript, Tailwind CSS, Framer Motion, MongoDB and Resend." },
   },
+  // One line per bullet point.
   experience: [
     {
       title: "Freelance Full-Stack Software Engineer",
       location: "Upwork, Remote",
-      description:
-        "Independent full-stack engineer delivering web applications and AI features for startups, agencies and small businesses: full-stack apps and SaaS MVPs with React, Next.js, Node.js, PostgreSQL and MongoDB; LLM features such as chat assistants, document Q&A and content generation with the OpenAI and Gemini APIs; authentication and role-based access; and deployment to Vercel and AWS with documentation and handover.",
+      description: [
+        "Deliver web applications and AI features for startups, agencies and small businesses as an independent full-stack engineer.",
+        "Build full-stack apps and SaaS MVPs with React, Next.js, Node.js, PostgreSQL and MongoDB.",
+        "Add LLM features such as chat assistants, document Q&A and content generation with the OpenAI and Gemini APIs.",
+        "Set up authentication and role-based access, then deploy to Vercel and AWS with documentation and handover.",
+      ].join("\n"),
       date: "Oct 2026 - Present",
       logo: "",
     },
     {
       title: "Associate Software Engineer",
       location: "SensViz, Lahore, PK",
-      description:
-        "Full-stack engineer on EquiJudge, a role-based SaaS platform that Arabian horse judges and show organizers use to train, test and evaluate judging performance (500+ users). Led the TypeScript redesign of the Settings page and Sidebar (40% fewer navigation complaints), refactored category switching with React Hooks (30% faster page refresh), built a sortable, filterable Test Library over 1,200+ records (50% faster lookups) and introduced Jest testing (20% fewer post-release defects). Also delivered a lead management platform connecting barbershops with hair transplant clinics.",
+      description: [
+        "Full-stack engineer on EquiJudge, a role-based SaaS platform that Arabian horse judges and show organizers use to train, test and evaluate judging performance (500+ users).",
+        "Led the TypeScript redesign of the Settings page and Sidebar (40% fewer navigation complaints).",
+        "Refactored category switching with React Hooks (30% faster page refresh).",
+        "Built a sortable, filterable Test Library over 1,200+ records (50% faster lookups).",
+        "Introduced Jest testing (20% fewer post-release defects).",
+        "Delivered a lead management platform connecting barbershops with hair transplant clinics.",
+      ].join("\n"),
       date: "Aug 2025 - Jul 2026",
       logo: "/sensviz.jpeg",
     },
     {
       title: "Software Engineer",
       location: "Cogilent Solutions, Islamabad, PK",
-      description:
-        "Software engineer on BrightSpyre, a Next.js recruitment portal with 1,000+ monthly active users. Restructured the Next.js architecture (20% longer sessions), added Clerk role-based access control (30% fewer unauthorized requests) and cut the bundle by 25% with code splitting and lazy loading, raising Lighthouse performance by 18 points.",
+      description: [
+        "Software engineer on BrightSpyre, a Next.js recruitment portal with 1,000+ monthly active users.",
+        "Restructured the Next.js architecture (20% longer sessions).",
+        "Added Clerk role-based access control (30% fewer unauthorized requests).",
+        "Cut the bundle by 25% with code splitting and lazy loading, raising Lighthouse performance by 18 points.",
+      ].join("\n"),
       date: "Feb 2025 - Jan 2026",
       logo: "/cogilent.jpeg",
     },
     {
       title: "Full-Stack Developer Intern",
       location: "IIFA TECH, Lahore, PK",
-      description:
-        "Built a full-stack, responsive job portal in an 8-week Agile sprint with React, Node.js, Express and MongoDB, handling 200+ candidate applications. Added JWT authentication and server-side validation for the REST APIs, cutting authentication errors by 25%.",
+      description: [
+        "Built a full-stack, responsive job portal in an 8-week Agile sprint with React, Node.js, Express and MongoDB, handling 200+ candidate applications.",
+        "Added JWT authentication and server-side validation for the REST APIs, cutting authentication errors by 25%.",
+      ].join("\n"),
       date: "Aug 2024 - Oct 2024",
       logo: "/Ifatech.jpeg",
     },
     {
       title: "Frontend Developer Intern",
       location: "Narsun Studios, Lahore, PK",
-      description:
-        "Frontend developer intern on a MERN stack product team, delivering features in agile sprints. Built features with React, Node.js, Express and MongoDB, connected MongoDB data models to Express APIs and React screens, and took part in sprint planning and code reviews.",
+      description: [
+        "Frontend developer intern on a MERN stack product team, delivering features in agile sprints.",
+        "Built features with React, Node.js, Express and MongoDB.",
+        "Connected MongoDB data models to Express APIs and React screens.",
+        "Took part in sprint planning and code reviews.",
+      ].join("\n"),
       date: "Jan 2024 - Apr 2024",
       logo: "/Narsun.jpeg",
     },
