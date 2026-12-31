@@ -17,7 +17,7 @@ export default async function Home() {
 
   return (
     <main id="main">
-      <Intro profile={content.profile} />
+      <Intro profile={content.profile} projects={projects} />
       <About about={content.about} copy={content.sections.about} stats={content.profile.stats} />
       <Projects projects={projects} copy={content.sections.projects} />
       <Testimonials items={content.testimonials} />
