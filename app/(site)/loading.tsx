@@ -4,10 +4,10 @@ export default function Loading() {
     <main
       aria-busy="true"
       aria-label="Loading"
-      className="grid w-full animate-pulse lg:min-h-[min(88svh,50rem)] lg:grid-cols-[1.15fr_1fr] lg:pl-[max(2rem,calc(50%-34rem))]"
+      className="wrap grid animate-pulse items-center gap-8 pb-12 pt-8 lg:grid-cols-[1.35fr_1fr] lg:gap-16 lg:pt-28"
     >
-      <div className="h-[36svh] min-h-64 bg-surface-2 lg:order-2 lg:mt-16 lg:h-auto" />
-      <div className="flex flex-col justify-center gap-6 px-5 py-10 sm:px-8 lg:px-0 lg:pr-14">
+      <div className="h-44 w-44 rounded-2xl bg-surface-2 lg:order-2 lg:h-[25rem] lg:w-full" />
+      <div className="flex flex-col justify-center gap-6">
         <div className="h-16 w-full max-w-md rounded-md bg-surface-2" />
         <div className="h-8 w-full max-w-lg rounded-md bg-surface-2" />
         <div className="h-20 w-full max-w-lg rounded-md bg-surface-2" />
