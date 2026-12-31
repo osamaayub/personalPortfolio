@@ -20,7 +20,7 @@ export default function Projects({
   const shown = projects.filter((p) => inTab(p.category, tab));
 
   return (
-    <section ref={ref} id="projects" className="w-full py-20 sm:py-28">
+    <section ref={ref} id="projects" className="w-full py-14 sm:py-20">
       <div className="wrap">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading subtitle={copy.subtitle}>{copy.title}</SectionHeading>
@@ -48,7 +48,7 @@ export default function Projects({
         </div>
 
         {/* The first project gets the full width; so does the last when it would sit alone in its row. */}
-        <div id="projects-grid" className="mt-12 grid gap-x-10 gap-y-16 md:grid-cols-2">
+        <div id="projects-grid" className="mt-10 grid gap-6 md:grid-cols-2">
           {shown.map((project, index) => (
             <Project key={project.id} {...project} lead={index === 0 || (index === shown.length - 1 && index % 2 === 1)} />
           ))}

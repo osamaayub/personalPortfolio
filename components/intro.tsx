@@ -14,24 +14,24 @@ export default function Intro({ profile }: { profile: Profile }) {
     <section
       ref={ref}
       id="home"
-      className="grid w-full lg:min-h-[min(88svh,50rem)] lg:grid-cols-[1.15fr_1fr] lg:pl-[max(2rem,calc(50%-34rem))]"
+      className="hero-light w-full"
     >
-      <div className="relative h-[36svh] min-h-64 lg:order-2 lg:mt-16 lg:h-auto">
+      <div className="wrap grid items-center gap-8 pb-12 pt-8 sm:pt-12 lg:grid-cols-[1.35fr_1fr] lg:gap-16 lg:pb-16 lg:pt-28">
         <Image
           src="/personal.jpg"
           alt={profile.name}
-          fill
+          width={1243}
+          height={1266}
           priority
-          sizes="(min-width: 1024px) 50vw, 100vw"
-          className="object-cover object-[50%_30%] lg:object-[50%_35%]"
+          sizes="(min-width: 1024px) 400px, 176px"
+          className="h-44 w-44 rounded-2xl border border-line object-cover object-[50%_40%] shadow-card lg:order-2 lg:aspect-[1/1.02] lg:h-auto lg:max-h-[26rem] lg:w-auto lg:max-w-full lg:justify-self-end"
         />
-      </div>
 
-      <div className="flex flex-col justify-center px-5 pb-24 pt-8 sm:px-8 lg:px-0 lg:pb-16 lg:pr-14 lg:pt-28">
-        <h1 className="text-[2.6rem] font-extrabold leading-[1.02] tracking-[-0.03em] sm:text-6xl xl:text-7xl">
+        <div>
+          <h1 className="text-[2.6rem] font-bold leading-[1.05] tracking-[-0.02em] sm:text-6xl">
           {profile.name}
         </h1>
-        <p className="mt-5 max-w-[34rem] text-xl font-medium leading-snug text-ink sm:text-2xl">
+        <p className="mt-4 max-w-[34rem] text-xl font-medium leading-snug text-ink sm:text-2xl">
           I build web apps and AI products, from the database to the last pixel.
         </p>
         <p className="mt-4 max-w-[34rem] text-lg leading-8 text-ink-muted [text-wrap:pretty]">
@@ -72,6 +72,7 @@ export default function Intro({ profile }: { profile: Profile }) {
             </a>
           </li>
         </ul>
+        </div>
       </div>
     </section>
   );

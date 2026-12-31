@@ -9,13 +9,13 @@ export default function Experience({ items, copy }: { items: ExperienceItem[]; c
   const { ref } = useSectionInView("Experience");
 
   return (
-    <section id="experience" ref={ref} className="w-full bg-surface py-20 sm:py-28">
+    <section id="experience" ref={ref} className="w-full py-14 sm:py-20">
       <div className="wrap">
         <SectionHeading>{copy.title}</SectionHeading>
 
-        <ol className="mt-12 divide-y divide-line border-t border-line">
+        <ol className="mt-10 space-y-5">
           {items.map((item) => (
-            <li key={item.title + item.date} className="grid gap-4 py-8 md:grid-cols-[1fr_2fr] md:gap-16">
+            <li key={item.title + item.date} className="card-hover grid gap-4 p-6 md:grid-cols-[1fr_2.2fr] md:gap-10">
               <div className="flex items-start gap-4">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-md border border-line bg-white">
                   {item.logo ? (

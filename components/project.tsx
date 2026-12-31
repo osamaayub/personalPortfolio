@@ -26,8 +26,8 @@ export default function Project({
   const what = rest.join(": ");
 
   return (
-    <article className={clsx("min-w-0", lead && "md:col-span-2 lg:grid lg:grid-cols-[1.5fr_1fr] lg:items-center lg:gap-12")}>
-      <div className="relative aspect-video overflow-hidden rounded-xl border border-line bg-surface-2">
+    <article className={clsx("card-hover flex min-w-0 flex-col overflow-hidden", lead && "md:col-span-2 lg:grid lg:grid-cols-[1.35fr_1fr]")}>
+      <div className={clsx("relative aspect-video overflow-hidden border-b border-line bg-surface-2", lead && "lg:aspect-auto lg:min-h-[22rem] lg:border-b-0 lg:border-r")}>
         {image ? (
           <Image
             src={image}
@@ -44,9 +44,9 @@ export default function Project({
         )}
       </div>
 
-      <div className={clsx("mt-6", lead && "lg:mt-0")}>
-        <h3 className={clsx("font-bold tracking-[-0.015em]", lead ? "text-3xl" : "text-2xl")}>{name}</h3>
-        {what && <p className="mt-1 text-lg font-medium text-ink">{what}</p>}
+      <div className={clsx("flex flex-1 flex-col p-6", lead && "lg:justify-center lg:p-8")}>
+        <h3 className={clsx("font-bold tracking-[-0.015em]", lead ? "text-2xl sm:text-3xl" : "text-xl sm:text-2xl")}>{name}</h3>
+        {what && <p className="mt-1 font-medium text-brand">{what}</p>}
 
         <p id={textId} className={clsx("mt-3 leading-7 text-ink-muted", long && !open && "line-clamp-3")}>
           {description}
@@ -58,18 +58,21 @@ export default function Project({
             aria-controls={textId}
             aria-label={`${open ? "Show less" : "Read more"} about ${name}`}
             onClick={() => setOpen((o) => !o)}
-            className="mt-1 min-h-9 text-sm font-semibold text-ink underline decoration-ink-subtle underline-offset-4 hover:decoration-ink"
+            className="mt-1 min-h-9 self-start text-sm font-semibold text-ink underline decoration-ink-subtle underline-offset-4 hover:decoration-ink"
           >
             {open ? "Show less" : "Read more"}
           </button>
         )}
 
-        <p className="mt-3 text-sm leading-6 text-ink-subtle">
-          <span className="sr-only">Built with </span>
-          {tags.join(", ")}
-        </p>
+        <ul aria-label="Built with" className="mb-6 mt-4 flex flex-wrap gap-2">
+          {tags.map((tag) => (
+            <li key={tag} className="chip">
+              {tag}
+            </li>
+          ))}
+        </ul>
 
-        <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <div className={clsx("flex flex-wrap items-center gap-x-6 gap-y-3", !lead && "mt-auto")}>
           {url && (
             <a
               href={url}

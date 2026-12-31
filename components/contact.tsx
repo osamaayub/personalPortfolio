@@ -57,7 +57,7 @@ const Contact = ({ profile, copy }: { profile: Profile; copy: SectionsContent["c
   };
 
   return (
-    <section id="contact" ref={ref} className="w-full py-20 sm:py-28">
+    <section id="contact" ref={ref} className="w-full py-14 sm:py-20">
       <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
         <div>
           <SectionHeading subtitle={copy.subtitle}>{copy.title}</SectionHeading>
