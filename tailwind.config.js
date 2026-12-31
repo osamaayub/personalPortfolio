@@ -22,19 +22,14 @@ module.exports = {
         brand: token("brand"),
         "brand-soft": token("brand-soft"),
         "brand-ink": token("brand-ink"),
+        action: token("action"),
+        accent: token("accent"),
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "ui-sans-serif", "system-ui", "sans-serif"],
-        display: ["var(--font-display)", "var(--font-inter)", "ui-sans-serif", "sans-serif"],
+        sans: ["var(--font-archivo)", "ui-sans-serif", "system-ui", "sans-serif"],
       },
       boxShadow: {
-        card: "0 1px 2px rgb(var(--shadow) / 0.05), 0 8px 24px -12px rgb(var(--shadow) / 0.12)",
-        "card-hover": "0 2px 4px rgb(var(--shadow) / 0.06), 0 20px 40px -16px rgb(var(--brand) / 0.28)",
-      },
-      backgroundImage: {
-        "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
-        "gradient-conic":
-          "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
+        card: "0 12px 32px -20px rgb(var(--shadow) / 0.35)",
       },
     },
   },

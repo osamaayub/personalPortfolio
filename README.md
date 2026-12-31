@@ -13,9 +13,9 @@ A Next.js 15 portfolio where **every section is editable from a private admin da
 ## Features
 
 **Public site**
-- Floating, scroll-aware navbar with active-section highlight and a mobile menu
-- Hero with a rotating role line, looping aurora background and animated stats
-- Cursor-following spotlight cards, a skills marquee, and a timeline whose line draws as you scroll
+- Fixed navbar with active-section highlight and a mobile menu
+- Full-height portrait hero, with a palette (navy, cobalt, oxblood) taken from the photo
+- Project showcase with large screenshots, filters and expandable descriptions
 - Light and dark themes with no flash on load; animations respect reduced-motion settings
 - Accessible contact form with validation, a honeypot, and rate limiting
 
