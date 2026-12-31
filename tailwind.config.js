@@ -26,6 +26,7 @@ module.exports = {
         accent: token("accent"),
       },
       fontFamily: {
+        display: ["var(--font-display)", "var(--font-archivo)", "sans-serif"],
         sans: ["var(--font-archivo)", "ui-sans-serif", "system-ui", "sans-serif"],
       },
       boxShadow: {
