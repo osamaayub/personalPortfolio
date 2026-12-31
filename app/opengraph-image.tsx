@@ -26,7 +26,7 @@ export default async function OpengraphImage() {
           justifyContent: "space-between",
           padding: 80,
           color: "#f1f5f9",
-          background: "linear-gradient(135deg, #0b0d14 0%, #1e1b4b 60%, #4c1d95 100%)",
+          background: "#0b1528",
         }}
       >
         <div
@@ -39,15 +39,15 @@ export default async function OpengraphImage() {
             justifyContent: "center",
             fontSize: 38,
             fontWeight: 700,
-            background: "linear-gradient(135deg, #6366f1, #a855f7)",
+            background: "#2457d6",
           }}
         >
           {initials}
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 76, fontWeight: 700, letterSpacing: -2 }}>{profile.name}</div>
-          <div style={{ marginTop: 12, fontSize: 38, color: "#c7d2fe" }}>{profile.title}</div>
-          <div style={{ marginTop: 24, fontSize: 26, color: "#94a3b8" }}>{profile.roles.join("  ·  ")}</div>
+          <div style={{ marginTop: 12, fontSize: 38, color: "#a9c4ff" }}>{profile.title}</div>
+          <div style={{ marginTop: 24, fontSize: 26, color: "#94a3b8" }}>{profile.roles.join(", ")}</div>
         </div>
       </div>
     ),
