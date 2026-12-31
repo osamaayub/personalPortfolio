@@ -54,7 +54,7 @@ async function api<T = unknown>(url: string, init?: RequestInit): Promise<T> {
 }
 
 const field =
-  "w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-white/15 dark:bg-white/10 dark:text-white";
+  "w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-brand dark:border-white/15 dark:bg-white/10 dark:text-white";
 
 export default function Dashboard({ dbConfigured }: { dbConfigured: boolean }) {
   const router = useRouter();
@@ -199,13 +199,13 @@ export default function Dashboard({ dbConfigured }: { dbConfigured: boolean }) {
             onClick={() => setTab(t)}
             className={`-mb-px border-b-2 px-4 py-2 text-sm font-medium capitalize ${
               tab === t
-                ? "border-indigo-600 text-indigo-700 dark:text-indigo-300"
+                ? "border-action text-brand"
                 : "border-transparent text-gray-500"
             }`}
           >
             {t}
             {t === "messages" && unread > 0 && (
-              <span className="ml-2 rounded-full bg-indigo-600 px-2 py-0.5 text-xs text-white">{unread}</span>
+              <span className="ml-2 rounded-full bg-action px-2 py-0.5 text-xs text-white">{unread}</span>
             )}
           </button>
         ))}
@@ -224,13 +224,13 @@ export default function Dashboard({ dbConfigured }: { dbConfigured: boolean }) {
               className={`rounded-2xl border p-5 ${
                 m.read
                   ? "border-gray-200 bg-white/60 dark:border-white/10 dark:bg-white/5"
-                  : "border-indigo-300 bg-white shadow-sm dark:border-indigo-400/40 dark:bg-slate-900"
+                  : "border-brand/50 bg-white shadow-sm dark:border-brand/40 dark:bg-slate-900"
               }`}
             >
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <p className="font-medium">
                   {m.name || "Anonymous"}{" "}
-                  <a className="text-sm font-normal text-indigo-600 underline dark:text-indigo-300" href={`mailto:${m.email}`}>
+                  <a className="text-sm font-normal text-brand underline" href={`mailto:${m.email}`}>
                     {m.email}
                   </a>
                 </p>
@@ -240,7 +240,7 @@ export default function Dashboard({ dbConfigured }: { dbConfigured: boolean }) {
               </div>
               <p className="mt-3 whitespace-pre-wrap text-sm leading-6 text-gray-700 dark:text-gray-200">{m.message}</p>
               <div className="mt-4 flex gap-3 text-sm">
-                <button onClick={() => toggleRead(m)} className="text-indigo-600 dark:text-indigo-300">
+                <button onClick={() => toggleRead(m)} className="text-brand">
                   Mark {m.read ? "unread" : "read"}
                 </button>
                 <button onClick={() => removeMessage(m._id)} className="text-red-600 dark:text-red-400">
@@ -256,7 +256,7 @@ export default function Dashboard({ dbConfigured }: { dbConfigured: boolean }) {
           <div className="flex gap-2">
             <button
               onClick={() => setDraft({ ...emptyDraft, order: projects.length })}
-              className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700"
+              className="rounded-xl bg-action px-4 py-2 text-sm font-medium text-white hover:bg-action/85"
             >
               Add project
             </button>
@@ -279,7 +279,7 @@ export default function Dashboard({ dbConfigured }: { dbConfigured: boolean }) {
               >
                 <div>
                   <p className="font-medium">
-                    {p.title} {p.featured && <span className="ml-1 text-xs text-indigo-600">★ featured</span>}
+                    {p.title} {p.featured && <span className="ml-1 text-xs text-brand">★ featured</span>}
                   </p>
                   <p className="text-xs text-gray-500">
                     #{p.order} · {p.tags.join(", ")}
@@ -288,7 +288,7 @@ export default function Dashboard({ dbConfigured }: { dbConfigured: boolean }) {
                 <div className="flex gap-3 text-sm">
                   <button
                     onClick={() => setDraft({ ...p, tags: p.tags.join(", ") })}
-                    className="text-indigo-600 dark:text-indigo-300"
+                    className="text-brand"
                   >
                     Edit
                   </button>
@@ -335,7 +335,7 @@ export default function Dashboard({ dbConfigured }: { dbConfigured: boolean }) {
               <button type="button" onClick={() => setDraft(null)} className="rounded-xl border border-gray-300 px-4 py-2 text-sm dark:border-white/15">
                 Cancel
               </button>
-              <button type="submit" disabled={saving} className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-medium text-white disabled:opacity-60">
+              <button type="submit" disabled={saving} className="rounded-xl bg-action px-4 py-2 text-sm font-medium text-white disabled:opacity-60">
                 {saving ? "Saving…" : "Save"}
               </button>
             </div>
