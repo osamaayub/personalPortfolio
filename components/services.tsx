@@ -30,14 +30,16 @@ export default function Services({ content, copy }: { content: ServicesContent; 
       <div className="wrap">
         <SectionHeading subtitle={content.intro}>{copy.title}</SectionHeading>
 
-        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {content.items.map((service) => {
             const Icon = serviceIcons[service.icon];
             return (
-              <article key={service.title} className="card-hover p-6">
-                <Icon aria-hidden="true" className="mt-0.5 text-2xl text-brand" />
+              <article key={service.title} className="tile reveal p-6 sm:p-7">
+                <span aria-hidden="true" className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-soft text-xl text-brand">
+                  <Icon />
+                </span>
                 <div className="mt-4">
-                  <h3 className="text-xl font-semibold tracking-[-0.01em]">{service.title}</h3>
+                  <h3 className="text-2xl font-bold tracking-[-0.02em]">{service.title}</h3>
                   <p className="mt-2 leading-7 text-ink-muted">{service.description}</p>
                   <ul className="mt-4 list-disc space-y-1 pl-5 text-[15px] leading-6 marker:text-brand">
                     {service.highlights.map((item) => (
@@ -51,9 +53,9 @@ export default function Services({ content, copy }: { content: ServicesContent; 
         </div>
 
         {/* Same fill in both themes, so its colors are fixed instead of tokens. */}
-        <div className="mt-10 grid gap-8 rounded-xl bg-[#1b46b4] p-7 text-white sm:p-10 lg:grid-cols-[1.6fr_auto] lg:items-center lg:gap-16">
+        <div className="panel-light reveal mt-4 grid gap-8 rounded-3xl p-8 text-white sm:p-12 lg:grid-cols-[1.6fr_auto] lg:items-center lg:gap-16">
           <div>
-            <h3 className="text-2xl font-bold tracking-[-0.015em] sm:text-3xl">{copy.ctaTitle}</h3>
+            <h3 className="text-3xl font-bold tracking-[-0.03em] sm:text-4xl">{copy.ctaTitle}</h3>
             <p className="mt-3 max-w-[38rem] leading-7 text-white/90">{copy.ctaText}</p>
           </div>
           <div className="flex flex-wrap gap-3 lg:flex-col">

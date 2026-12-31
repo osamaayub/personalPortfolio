@@ -11,7 +11,7 @@ import type { Profile, SectionsContent } from "@/lib/content-schema";
 const MAX_MESSAGE = 5000;
 
 const inputClass =
-  "rounded-md border border-ink-subtle/60 bg-canvas px-4 text-ink placeholder:text-ink-subtle transition-colors focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/40";
+  "rounded-xl border border-ink-subtle/60 bg-canvas px-4 text-ink placeholder:text-ink-subtle transition-colors focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/40";
 
 const Contact = ({ profile, copy }: { profile: Profile; copy: SectionsContent["contact"] }) => {
   const info = [
@@ -57,8 +57,8 @@ const Contact = ({ profile, copy }: { profile: Profile; copy: SectionsContent["c
   };
 
   return (
-    <section id="contact" ref={ref} className="w-full py-14 sm:py-20">
-      <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+    <section id="contact" ref={ref} className="relative w-full py-14 sm:py-24">
+      <div className="wrap relative grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
         <div>
           <SectionHeading subtitle={copy.subtitle}>{copy.title}</SectionHeading>
 
@@ -89,7 +89,7 @@ const Contact = ({ profile, copy }: { profile: Profile; copy: SectionsContent["c
           </div>
         </div>
 
-        <div className="card relative p-6 sm:p-8">
+        <div className="tile p-6 sm:p-8">
           {sent ? (
             <div role="status" className="flex h-full flex-col items-center justify-center py-10 text-center">
               <HiCheckCircle className="text-6xl text-emerald-500" />

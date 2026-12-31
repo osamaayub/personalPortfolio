@@ -8,51 +8,57 @@ body {
 }
 
 html {
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 6rem;
   scroll-behavior: smooth;
 }
 
 /*
  * Design tokens as RGB channels so Tailwind opacity modifiers work (bg-surface/80).
- * The palette comes from the portrait: navy and cobalt from the tie and backdrop light,
- * oxblood (--accent) from the pocket square. --action is the button fill in both themes.
+ * The palette comes from the portrait: its blue and red backdrop lights, and the violet
+ * where they meet (--light-1 to --light-3). --action is the button fill in both themes.
  */
 :root {
-  --canvas: 244 247 252;
+  --canvas: 245 246 252;
   --surface: 255 255 255;
-  --surface-2: 232 238 248;
-  --line: 205 215 232;
-  --ink: 13 26 51;
-  --ink-muted: 65 79 107;
-  --ink-subtle: 88 102 130;
-  --brand: 29 78 208;
-  --brand-soft: 224 233 253;
-  --brand-ink: 24 62 163;
-  --action: 36 87 214;
-  --accent: 158 32 40;
-  --shadow: 13 26 51;
+  --surface-2: 234 237 249;
+  --line: 214 219 238;
+  --ink: 16 18 40;
+  --ink-muted: 72 77 108;
+  --ink-subtle: 96 101 134;
+  --brand: 62 72 214;
+  --brand-soft: 230 232 254;
+  --brand-ink: 48 52 168;
+  --action: 72 74 226;
+  --accent: 190 44 74;
+  --shadow: 28 30 80;
+  --light-1: 74 122 255;
+  --light-2: 136 88 246;
+  --light-3: 242 84 108;
+  --light-strength: 0.2;
   color-scheme: light;
 }
 
 .dark {
-  --canvas: 11 21 40;
-  --surface: 17 31 57;
-  --surface-2: 24 41 73;
-  --line: 40 60 98;
-  --ink: 238 243 252;
-  --ink-muted: 178 192 218;
-  --ink-subtle: 145 161 191;
-  --brand: 138 175 255;
-  --brand-soft: 27 48 92;
-  --brand-ink: 194 213 255;
-  --accent: 240 128 122;
+  --canvas: 7 10 22;
+  --surface: 15 19 38;
+  --surface-2: 26 31 58;
+  --line: 42 48 82;
+  --ink: 240 241 252;
+  --ink-muted: 178 183 212;
+  --ink-subtle: 144 150 184;
+  --brand: 158 168 255;
+  --brand-soft: 34 36 82;
+  --brand-ink: 206 211 255;
+  --accent: 250 134 146;
   --shadow: 0 0 0;
+  --light-strength: 0.42;
   color-scheme: dark;
 }
 
 h1,
 h2,
 h3 {
+  font-family: var(--font-display), var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   text-wrap: balance;
 }
 
@@ -72,38 +78,148 @@ h3 {
   }
 
   .card {
-    @apply rounded-xl border border-line bg-surface;
+    @apply rounded-2xl border border-line bg-surface;
   }
 
-  .card-hover {
-    @apply card transition-[border-color,box-shadow] duration-200 hover:border-brand/50 hover:shadow-card;
+  /* Bento tile: a faint light from above gives the surface depth. */
+  .tile {
+    @apply relative overflow-hidden rounded-3xl border border-line;
+    background:
+      linear-gradient(180deg, rgb(var(--light-1) / calc(var(--light-strength) * 0.16)), transparent 60%),
+      rgb(var(--surface));
   }
 
   .chip {
-    @apply rounded-md bg-surface-2 px-2.5 py-1 text-[13px] font-medium text-ink-muted;
-  }
-
-  /* The portrait's own blue and red backdrop light, spilling softly onto the page around it. */
-  .hero-light {
-    background:
-      radial-gradient(34rem 17rem at 84% 50%, rgb(36 87 214 / 0.3), transparent 70%),
-      radial-gradient(20rem 13rem at 60% 60%, rgb(158 32 40 / 0.14), transparent 70%);
+    @apply inline-flex items-center gap-2 rounded-full border border-line bg-surface-2/70 px-3 py-1.5 text-[13px] font-medium text-ink-muted;
   }
 
   .btn {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-6 font-semibold transition-colors;
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-semibold transition-[background-color,border-color,filter,color];
   }
 
   .btn-primary {
-    @apply btn bg-action text-white hover:bg-action/85;
+    @apply btn text-white hover:brightness-110;
+    background: linear-gradient(100deg, #2f5be0, #7440ec);
   }
 
   .btn-secondary {
-    @apply btn border border-ink-subtle/60 text-ink hover:border-ink hover:bg-surface-2;
+    @apply btn border border-ink-subtle/50 bg-surface/50 text-ink hover:border-ink;
+  }
+
+  .btn-icon {
+    @apply inline-flex h-12 w-12 items-center justify-center rounded-full border border-ink-subtle/50 bg-surface/50 text-lg transition-colors hover:border-ink;
+  }
+
+  .btn-small {
+    @apply inline-flex min-h-11 items-center justify-center rounded-full px-5 text-sm font-semibold transition-colors;
   }
 
   .text-link {
     @apply font-semibold text-brand underline decoration-brand/40 underline-offset-4 transition-colors hover:decoration-brand;
+  }
+}
+
+/* ---- Hero stage: the portrait's two lights, spilling onto the page ---- */
+.stage-light {
+  position: absolute;
+  inset: 0 0 -12rem;
+  pointer-events: none;
+  background:
+    radial-gradient(40rem 26rem at 86% 14%, rgb(var(--light-1) / var(--light-strength)), transparent 68%),
+    radial-gradient(34rem 28rem at 98% 58%, rgb(var(--light-2) / var(--light-strength)), transparent 70%),
+    radial-gradient(34rem 28rem at 50% 62%, rgb(var(--light-3) / calc(var(--light-strength) * 0.55)), transparent 70%);
+  mask-image: linear-gradient(to bottom, black 60%, transparent);
+}
+
+.portrait {
+  overflow: hidden;
+  border-radius: 2rem;
+  box-shadow: 0 40px 80px -40px rgb(var(--shadow) / 0.6);
+}
+
+/* In the dark theme the photo's black backdrop melts into the page. */
+.dark .portrait {
+  border-radius: 0;
+  box-shadow: none;
+  mix-blend-mode: lighten;
+  mask-image:
+    linear-gradient(to bottom, black 72%, transparent 99%),
+    linear-gradient(to right, transparent, black 16%, black 84%, transparent),
+    linear-gradient(to bottom, transparent, black 14%);
+  mask-composite: intersect;
+}
+
+.float-card {
+  position: absolute;
+  display: none;
+  width: 11.5rem;
+  padding: 0.5rem 0.5rem 0.6rem;
+  border: 1px solid rgb(var(--line));
+  border-radius: 1rem;
+  background: rgb(var(--surface) / 0.85);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 24px 48px -20px rgb(var(--shadow) / 0.7);
+  transition: border-color 0.2s;
+}
+
+.float-card:hover {
+  border-color: rgb(var(--brand));
+}
+
+@media (min-width: 1024px) {
+  .float-card {
+    display: block;
+  }
+}
+
+/* ---- Project tiles: each stands in one of the three lights ---- */
+.project-tile {
+  background:
+    radial-gradient(120% 90% at 85% 110%, rgb(var(--tint) / var(--light-strength)), transparent 70%),
+    rgb(var(--surface));
+  transition: border-color 0.3s;
+}
+
+.project-tile:hover {
+  border-color: rgb(var(--tint) / 0.7);
+}
+
+.project-shot {
+  box-shadow: 0 -20px 60px -20px rgb(var(--tint) / 0.5);
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.project-tile:hover .project-shot {
+  transform: translate(-6px, -6px);
+}
+
+.panel-light {
+  background:
+    radial-gradient(70% 130% at 100% 0%, #7b45f0, transparent 70%),
+    radial-gradient(60% 120% at 0% 110%, #c23a62, transparent 65%),
+    #2b4fd0;
+}
+
+/* ---- Motion ---- */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+}
+
+.rise { animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.rise-late { animation: rise 0.9s 0.12s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+/* Tiles settle into place as they scroll in. Browsers without scroll timelines show them as is. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes settle {
+      from { opacity: 0.25; transform: translateY(36px) scale(0.98); }
+    }
+
+    .reveal {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
   }
 }
 
@@ -124,5 +240,9 @@ h3 {
 @media print {
   header {
     display: none;
+  }
+
+  .reveal {
+    animation: none !important;
   }
 }

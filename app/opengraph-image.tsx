@@ -26,7 +26,7 @@ export default async function OpengraphImage() {
           justifyContent: "space-between",
           padding: 80,
           color: "#f1f5f9",
-          background: "#0b1528",
+          background: "#070a16",
         }}
       >
         <div
