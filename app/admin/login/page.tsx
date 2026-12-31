@@ -53,7 +53,7 @@ export default function AdminLogin() {
           required
           autoFocus
           autoComplete="current-password"
-          className="mt-2 h-12 w-full rounded-xl border border-gray-300 bg-white px-4 text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-white/15 dark:bg-white/10 dark:text-white"
+          className="mt-2 h-12 w-full rounded-xl border border-gray-300 bg-white px-4 text-gray-900 focus:outline-none focus:ring-2 focus:ring-brand dark:border-white/15 dark:bg-white/10 dark:text-white"
         />
         {error && (
           <p role="alert" className="mt-3 text-sm text-red-600 dark:text-red-400">
@@ -63,7 +63,7 @@ export default function AdminLogin() {
         <button
           type="submit"
           disabled={busy}
-          className="mt-6 h-12 w-full rounded-xl bg-indigo-600 font-medium text-white transition hover:bg-indigo-700 disabled:opacity-60"
+          className="mt-6 h-12 w-full rounded-xl bg-action font-medium text-white transition hover:bg-action/85 disabled:opacity-60"
         >
           {busy ? "Signing in…" : "Sign in"}
         </button>

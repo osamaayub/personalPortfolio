@@ -1,6 +1,5 @@
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
 import localFont from "next/font/local";
 import ThemeContextProvider from "@/context/theme-context";
 import { Toaster } from "react-hot-toast";
@@ -8,9 +7,14 @@ import MotionProvider from "@/components/motion-provider";
 import { getContent } from "@/lib/content";
 import { siteUrl } from "@/lib/site";
 
-const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
 // Bundled (SIL Open Font License, see app/fonts) so the build never depends on fetching it from Google.
-const display = localFont({ src: "./fonts/SpaceGrotesk-Variable.woff2", variable: "--font-display", display: "swap", weight: "300 700" });
+const archivo = localFont({
+  src: "./fonts/Archivo-Variable.woff2",
+  variable: "--font-archivo",
+  display: "swap",
+  weight: "100 900",
+  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
+});
 
 export async function generateMetadata(): Promise<Metadata> {
   const { profile, skills } = await getContent();
@@ -46,8 +50,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f9f9f7" },
-    { media: "(prefers-color-scheme: dark)", color: "#06070d" },
+    { media: "(prefers-color-scheme: light)", color: "#f4f7fc" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b1528" },
   ],
   colorScheme: "light dark",
 };
@@ -84,13 +88,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   };
 
   return (
-    <html lang="en" className={`${inter.variable} ${display.variable} !scroll-smooth`} suppressHydrationWarning>
+    <html lang="en" className={`${archivo.variable} !scroll-smooth`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script
           type="application/ld+json"
           // "<" is escaped so profile text can never close the script tag.
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\u003c") }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
       </head>
       <body className="relative bg-canvas font-sans text-ink antialiased">

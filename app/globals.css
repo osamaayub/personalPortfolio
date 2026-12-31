@@ -8,132 +8,90 @@ body {
 }
 
 html {
-  scroll-padding-top: 7rem;
+  scroll-padding-top: 5rem;
   scroll-behavior: smooth;
 }
 
-/* Slim, theme-aware scrollbar. */
-::-webkit-scrollbar {
-  width: 10px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  border: 3px solid transparent;
-  border-radius: 999px;
-  background: rgb(var(--ink-subtle) / 0.35);
-  background-clip: padding-box;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgb(var(--brand) / 0.55);
-  background-clip: padding-box;
-}
-
-/* Film-grain overlay for a premium, textured surface. */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 2000;
-  pointer-events: none;
-  opacity: 0.032;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* Design tokens as RGB channels so Tailwind opacity modifiers work (bg-surface/80). */
+/*
+ * Design tokens as RGB channels so Tailwind opacity modifiers work (bg-surface/80).
+ * The palette comes from the portrait: navy and cobalt from the tie and backdrop light,
+ * oxblood (--accent) from the pocket square. --action is the button fill in both themes.
+ */
 :root {
-  --canvas: 249 249 247;
-  --surface: 255 255 253;
-  --surface-2: 246 245 241;
-  --line: 224 224 220;
-  --ink: 29 30 34;
-  --ink-muted: 68 70 78;
-  --ink-subtle: 99 101 109;
-  --brand: 89 71 210;
-  --brand-soft: 241 239 255;
-  --brand-ink: 69 54 176;
-  --shadow: 30 31 39;
+  --canvas: 244 247 252;
+  --surface: 255 255 255;
+  --surface-2: 232 238 248;
+  --line: 205 215 232;
+  --ink: 13 26 51;
+  --ink-muted: 65 79 107;
+  --ink-subtle: 88 102 130;
+  --brand: 29 78 208;
+  --brand-soft: 224 233 253;
+  --brand-ink: 24 62 163;
+  --action: 36 87 214;
+  --accent: 158 32 40;
+  --shadow: 13 26 51;
   color-scheme: light;
 }
 
 .dark {
-  --canvas: 6 7 13;
-  --surface: 14 15 26;
-  --surface-2: 22 23 38;
-  --line: 38 40 62;
-  --ink: 238 239 248;
-  --ink-muted: 166 169 190;
-  --ink-subtle: 124 128 152;
-  --brand: 150 134 255;
-  --brand-soft: 33 29 66;
-  --brand-ink: 208 200 255;
+  --canvas: 11 21 40;
+  --surface: 17 31 57;
+  --surface-2: 24 41 73;
+  --line: 40 60 98;
+  --ink: 238 243 252;
+  --ink-muted: 178 192 218;
+  --ink-subtle: 145 161 191;
+  --brand: 138 175 255;
+  --brand-soft: 27 48 92;
+  --brand-ink: 194 213 255;
+  --accent: 240 128 122;
   --shadow: 0 0 0;
   color-scheme: dark;
 }
 
-/* Headings use the display font. */
-h1, h2, h3 {
-  font-family: var(--font-display), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+/* One family, two widths: headings use Archivo's expanded cut, body text its normal one. */
+h1,
+h2,
+h3 {
+  font-stretch: 112%;
+  text-wrap: balance;
 }
 
-@layer components {
-  /* Glass card: translucent surface, blurred backdrop, a thin top highlight. */
-  .card {
-    @apply relative rounded-[1.75rem] border border-line bg-surface/80 shadow-card backdrop-blur-xl transition-[box-shadow,border-color,transform] duration-300 dark:border-white/[0.07] dark:bg-surface/55;
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 1px 2px rgb(var(--shadow) / 0.05), 0 8px 24px -12px rgb(var(--shadow) / 0.12);
-  }
-
-  .card-interactive {
-    @apply card glow-border hover:border-brand/40;
-  }
-
-  .card-interactive:hover {
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 0 0 1px rgb(var(--brand) / 0.15), 0 24px 60px -20px rgb(var(--brand) / 0.45);
-  }
-
-  /* Gradient text for headings and highlights. */
-  .text-gradient {
-    @apply bg-gradient-to-b from-ink via-ink to-ink-muted bg-clip-text text-transparent;
-  }
-
-  .text-gradient-brand {
-    @apply animate-gradient bg-gradient-to-r from-indigo-500 via-fuchsia-500 to-indigo-500 bg-clip-text text-transparent dark:from-indigo-300 dark:via-fuchsia-300 dark:to-indigo-300;
-  }
-
-  /* Primary call to action: brand gradient with a soft glow. */
-  .btn-glow {
-    @apply btn-shine bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 text-white;
-    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1) inset, 0 10px 30px -10px rgb(124 58 237 / 0.65);
-  }
-
-  .btn-glow:hover {
-    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.15) inset, 0 14px 40px -8px rgb(168 85 247 / 0.8);
-  }
-
-  .chip {
-    @apply rounded-lg border border-brand/15 bg-brand-soft px-2.5 py-1 text-xs font-medium text-brand-ink;
-  }
-}
-
-.portfolio-backdrop {
-  background:
-    radial-gradient(ellipse at 74% 14%, rgb(var(--brand) / 0.055), transparent 34rem),
-    radial-gradient(ellipse at 18% 28%, rgb(240 164 138 / 0.045), transparent 32rem);
-  mask-image: linear-gradient(to bottom, black 0%, transparent 85%);
-}
-
-.profile-halo {
-  background: rgb(var(--surface));
-  box-shadow: 0 28px 80px rgb(var(--shadow) / 0.13);
+:focus-visible {
+  outline: 2px solid rgb(var(--brand));
+  outline-offset: 3px;
 }
 
 ::selection {
   color: #fff;
-  background: rgb(var(--brand) / 0.8);
+  background: rgb(var(--action));
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .card {
+    @apply rounded-xl border border-line bg-surface;
+  }
+
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-6 font-semibold transition-colors;
+  }
+
+  .btn-primary {
+    @apply btn bg-action text-white hover:bg-action/85;
+  }
+
+  .btn-secondary {
+    @apply btn border border-ink-subtle/60 text-ink hover:border-ink hover:bg-surface-2;
+  }
+
+  .text-link {
+    @apply font-semibold text-brand underline decoration-brand/40 underline-offset-4 transition-colors hover:decoration-brand;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -141,262 +99,17 @@ h1, h2, h3 {
     scroll-behavior: auto !important;
   }
 
-  a:hover,
-  a:active {
-    transform: none !important;
-  }
-
   *,
   *::before,
   *::after {
-    scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }
 
-/* ---- Motion & interaction utilities ---- */
-@keyframes marquee {
-  to { transform: translateX(-50%); }
-}
-
-@keyframes gradient-pan {
-  to { background-position: 200% center; }
-}
-
-.animate-gradient {
-  background-size: 200% auto;
-  animation: gradient-pan 5s linear infinite;
-}
-
-.marquee {
-  mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
-}
-
-.marquee-track {
-  animation: marquee 45s linear infinite;
-}
-
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
-}
-
-/* Cursor-following glow; position is set by <SpotlightEffect />. */
-.spotlight::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.3s;
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--brand) / 0.14), transparent 45%);
-}
-
-.spotlight:hover::before {
-  opacity: 1;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track,
-  .animate-gradient {
-    animation: none !important;
-  }
-}
-
-/* Backdrop blobs: pure CSS so the backdrop needs no client JS. */
-@keyframes drift-a {
-  to { transform: translate3d(40px, 30px, 0) scale(1.1); }
-}
-
-@keyframes drift-b {
-  to { transform: translate3d(-40px, -30px, 0) scale(0.9); }
-}
-
-.blob-a { animation: drift-a 14s ease-in-out infinite alternate; }
-.blob-b { animation: drift-b 14s ease-in-out infinite alternate; }
-
-/* Slow rotation for conic-gradient accent rings. */
-@keyframes spin-slow {
-  to { transform: rotate(360deg); }
-}
-
-.animate-spin-slow {
-  animation: spin-slow 12s linear infinite;
-}
-
-/* Gentle vertical drift for decorative glows. */
-@keyframes float-y {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-
-.animate-float {
-  animation: float-y 7s ease-in-out infinite;
-}
-
-/* Sweeping sheen for primary buttons. */
-.btn-shine {
-  position: relative;
-  overflow: hidden;
-}
-
-.btn-shine::after {
-  content: "";
-  position: absolute;
-  inset: -20% auto -20% -70%;
-  width: 45%;
-  background: linear-gradient(105deg, transparent, rgb(255 255 255 / 0.35), transparent);
-  transform: skewX(-18deg);
-  transition: left 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-  pointer-events: none;
-}
-
-.btn-shine:hover::after {
-  left: 130%;
-}
-
-@media (max-width: 640px) {
-  .portfolio-backdrop {
-    background:
-      radial-gradient(ellipse at 70% 8%, rgb(var(--brand) / 0.04), transparent 24rem),
-      radial-gradient(ellipse at 10% 22%, rgb(240 164 138 / 0.035), transparent 22rem);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .blob-a,
-  .blob-b,
-  .animate-spin-slow,
-  .animate-float,
-  .btn-shine::after {
-    animation: none !important;
-    transition: none !important;
-  }
-}
-
-/* ---- Dark, glowing tech layer ---- */
-
-/* Animated gradient border that lights up on hover (cards that use .glow-border). */
-.glow-border::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  padding: 1px;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.4s;
-  background: conic-gradient(from var(--angle, 0deg), transparent 0deg, rgb(var(--brand)) 80deg, rgb(217 70 239) 140deg, transparent 220deg);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  animation: border-spin 4s linear infinite;
-}
-
-.glow-border:hover::after {
-  opacity: 1;
-}
-
-@property --angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
-
-@keyframes border-spin {
-  to { --angle: 360deg; }
-}
-
-/* Full-page backdrop: a fine grid that fades out, plus slow aurora glows. */
-.tech-grid {
-  background-image:
-    linear-gradient(rgb(var(--ink) / 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(var(--ink) / 0.045) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 75%);
-  animation: grid-pan 24s linear infinite;
-}
-
-@keyframes grid-pan {
-  to { background-position: 64px 64px; }
-}
-
-/* A light beam sweeping down the top of the grid. */
-.tech-beam {
-  background: linear-gradient(to bottom, transparent, rgb(var(--brand) / 0.55), transparent);
-  animation: beam-drop 7s ease-in-out infinite;
-}
-
-@keyframes beam-drop {
-  0% { transform: translateY(-40%); opacity: 0; }
-  20% { opacity: 1; }
-  80% { opacity: 1; }
-  100% { transform: translateY(520%); opacity: 0; }
-}
-
-@keyframes aurora {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  33% { transform: translate3d(6%, -4%, 0) scale(1.12); }
-  66% { transform: translate3d(-5%, 5%, 0) scale(0.92); }
-}
-
-.aurora-1 { animation: aurora 18s ease-in-out infinite; }
-.aurora-2 { animation: aurora 22s ease-in-out infinite reverse; }
-.aurora-3 { animation: aurora 26s ease-in-out infinite; }
-
-/* Light that travels around the photo frame (the frame itself stays still). */
-.ring-orbit {
-  animation: border-spin 6s linear infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ring-orbit,
-  .glow-border::after,
-  .tech-grid,
-  .tech-beam,
-  .aurora-1,
-  .aurora-2,
-  .aurora-3 {
-    animation: none !important;
-  }
-}
-
-/* Project cards: slow idle float with a matching floor shadow. Pauses while hovered so tilt and flip stay steady. */
-@keyframes card-float {
-  0%, 100% { transform: translate3d(0, 0, 0); }
-  50% { transform: translate3d(0, -12px, 0); }
-}
-
-@keyframes card-float-shadow {
-  0%, 100% { transform: scaleX(1); opacity: 0.7; }
-  50% { transform: scaleX(0.78); opacity: 0.35; }
-}
-
-.card-float {
-  animation: card-float 6s ease-in-out infinite;
-  will-change: transform;
-}
-
-.card-float-shadow {
-  animation-name: card-float-shadow;
-  animation-timing-function: ease-in-out;
-  animation-iteration-count: infinite;
-}
-
-.card-float:hover,
-.card-float:focus-within,
-.card-float:hover > .card-float-shadow,
-.card-float:focus-within > .card-float-shadow {
-  animation-play-state: paused;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .card-float,
-  .card-float-shadow {
-    animation: none !important;
+@media print {
+  header {
+    display: none;
   }
 }

@@ -5,14 +5,12 @@ import {
   AnimatePresence,
   m,
   useMotionValueEvent,
-  useReducedMotion,
   useScroll,
 } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
 import clsx from 'clsx';
 import { HiMenu, HiX } from 'react-icons/hi';
-import { BsArrowRight } from 'react-icons/bs';
 import { links } from '@/data/data';
 import { useActiveSectionContext } from '@/context/active-section-context';
 import ThemeSwitch from './theme-switch';
@@ -21,7 +19,6 @@ type LinkName = (typeof links)[number]['name'];
 
 const Header = ({ name }: { name: string }) => {
   const { activeSection, setActiveSection, setTimeOfLastClick } = useActiveSectionContext();
-  const reduceMotion = useReducedMotion();
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { scrollY } = useScroll();
@@ -49,32 +46,9 @@ const Header = ({ name }: { name: string }) => {
       aria-label={`${name}, back to top`}
       className="group flex items-center gap-2.5"
     >
-      <m.span
-        aria-hidden="true"
-        whileHover={reduceMotion ? undefined : { rotate: -6, scale: 1.06 }}
-        transition={{ type: 'spring', stiffness: 320, damping: 18 }}
-        className="relative flex h-9 w-9 items-center justify-center"
-      >
-        <Image
-          src="/logo.svg"
-          alt=""
-          width={36}
-          height={36}
-          className="h-9 w-9 rounded-xl shadow-md shadow-indigo-500/25 ring-1 ring-inset ring-white/25"
-        />
-        <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-surface bg-emerald-500" />
-      </m.span>
-      <span className="hidden text-sm font-semibold tracking-tight min-[1100px]:inline">
-        {name}
-      </span>
+      <Image src="/logo.svg" alt="" width={32} height={32} className="h-8 w-8" />
+      <span className="hidden font-semibold tracking-tight min-[1100px]:inline">{name}</span>
     </Link>
-  );
-
-  const barClass = clsx(
-    'fixed inset-x-0 z-[2] mx-auto w-[calc(100%-1.5rem)] rounded-2xl border transition-all duration-300',
-    scrolled
-      ? 'border-line bg-surface/80 shadow-[0_8px_32px_-12px_rgb(var(--brand)/0.35)] backdrop-blur-2xl dark:border-white/10 dark:bg-surface/60'
-      : 'border-line/70 bg-surface/60 shadow-none backdrop-blur-xl dark:border-white/[0.06] dark:bg-surface/30',
   );
 
   return (
@@ -86,18 +60,18 @@ const Header = ({ name }: { name: string }) => {
           aria-label="Close menu"
           tabIndex={-1}
           onClick={() => setIsOpen(false)}
-          className="fixed inset-0 z-[1] cursor-default bg-gray-950/20 backdrop-blur-[2px] lg:hidden"
+          className="fixed inset-0 z-[1] cursor-default bg-gray-950/40 lg:hidden"
         />
       )}
 
       {/* Desktop */}
-      <m.div
-        initial={reduceMotion ? false : { y: -80, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ type: 'spring', stiffness: 120, damping: 20 }}
-        className={clsx(barClass, 'top-5 hidden max-w-6xl rounded-full lg:block')}
+      <div
+        className={clsx(
+          'fixed inset-x-0 top-0 z-[2] hidden border-b bg-canvas transition-colors duration-200 lg:block',
+          scrolled ? 'border-line' : 'border-transparent',
+        )}
       >
-        <div className="flex h-14 items-center justify-between gap-4 px-3 pl-4">
+        <div className="wrap flex h-16 items-center justify-between gap-4">
           {logo}
 
           <nav aria-label="Primary">
@@ -119,7 +93,7 @@ const Header = ({ name }: { name: string }) => {
                       {active && (
                         <m.span
                           layoutId="activeSection"
-                          className="absolute inset-0 -z-10 rounded-full border border-brand/25 bg-brand/[0.12] shadow-[0_0_18px_-4px_rgb(var(--brand)/0.6)]"
+                          className="absolute inset-x-3.5 -bottom-1 h-0.5 bg-brand"
                           transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                         />
                       )}
@@ -135,24 +109,17 @@ const Header = ({ name }: { name: string }) => {
             <Link
               href="#contact"
               onClick={() => go('Contact')}
-              className="btn-glow group flex h-10 items-center gap-2 rounded-full px-5 text-sm font-medium transition-all"
+              className="flex h-10 items-center rounded-md bg-action px-5 text-sm font-semibold text-white transition-colors hover:bg-action/85"
             >
               Let&apos;s talk
-              <BsArrowRight className="transition-transform group-hover:translate-x-0.5" />
             </Link>
           </div>
         </div>
-      </m.div>
+      </div>
 
       {/* Mobile / tablet */}
-      <m.div
-        initial={reduceMotion ? false : { y: 80, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ type: 'spring', stiffness: 120, damping: 20 }}
-        className={clsx(
-          barClass,
-          'bottom-[calc(env(safe-area-inset-bottom)+0.75rem)] max-w-md rounded-full lg:hidden',
-        )}
+      <div
+        className="fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+0.75rem)] z-[2] mx-auto w-[calc(100%-1.5rem)] max-w-md rounded-xl border border-line bg-surface shadow-card lg:hidden"
       >
         <div className="flex h-14 items-center justify-between px-3">
           {logo}
@@ -170,7 +137,7 @@ const Header = ({ name }: { name: string }) => {
             </button>
           </div>
         </div>
-      </m.div>
+      </div>
 
       <AnimatePresence>
         {isOpen && (
@@ -181,7 +148,7 @@ const Header = ({ name }: { name: string }) => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: 0.2 }}
-            className="fixed bottom-[calc(env(safe-area-inset-bottom)+5rem)] left-3 right-3 z-[2] mx-auto max-h-[calc(100dvh-7rem)] max-w-md overflow-y-auto rounded-2xl border border-line bg-surface/95 p-3 shadow-2xl backdrop-blur-xl lg:hidden"
+            className="fixed bottom-[calc(env(safe-area-inset-bottom)+5rem)] left-3 right-3 z-[2] mx-auto max-h-[calc(100dvh-7rem)] max-w-md overflow-y-auto rounded-xl border border-line bg-surface p-3 shadow-card lg:hidden"
           >
             <m.ul
               initial="hidden"
@@ -208,7 +175,7 @@ const Header = ({ name }: { name: string }) => {
                       )}
                     >
                       {link.name}
-                      {active && <span className="h-2 w-2 rounded-full bg-indigo-500" aria-hidden="true" />}
+                      {active && <span className="h-2 w-2 rounded-full bg-brand" aria-hidden="true" />}
                     </Link>
                   </m.li>
                 );
@@ -217,10 +184,9 @@ const Header = ({ name }: { name: string }) => {
             <Link
               href="#contact"
               onClick={() => go('Contact')}
-              className="mt-3 flex h-12 items-center justify-center gap-2 rounded-xl bg-ink font-medium text-canvas"
+              className="mt-3 flex h-12 items-center justify-center rounded-md bg-action font-semibold text-white"
             >
               Let&apos;s talk
-              <BsArrowRight />
             </Link>
           </m.nav>
         )}

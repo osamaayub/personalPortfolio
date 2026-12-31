@@ -7,7 +7,7 @@ import { sectionKeys, serviceIcons, type SectionKey, type SiteContent } from "@/
 type Json = string | number | boolean | null | Json[] | { [k: string]: Json };
 
 const field =
-  "w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-white/15 dark:bg-white/10 dark:text-white";
+  "w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-brand dark:border-white/15 dark:bg-white/10 dark:text-white";
 
 const longKeys = new Set(["description", "tagline", "intro", "text", "quote"]);
 const label = (k: string) => k.replace(/([A-Z])/g, " $1").replace(/^./, (c) => c.toUpperCase());
@@ -84,7 +84,7 @@ function Node({
         <button
           type="button"
           onClick={() => onChange([...value, blank(itemSample)])}
-          className="rounded-lg border border-dashed border-indigo-400 px-3 py-1.5 text-sm text-indigo-600 dark:text-indigo-300"
+          className="rounded-lg border border-dashed border-brand/50 px-3 py-1.5 text-sm text-brand"
         >
           + Add
         </button>
@@ -165,7 +165,7 @@ export default function ContentEditor() {
             aria-pressed={section === k}
             className={`rounded-full border px-4 py-1.5 text-sm capitalize ${
               section === k
-                ? "border-indigo-600 bg-indigo-600 text-white"
+                ? "border-action bg-action text-white"
                 : "border-gray-300 dark:border-white/15"
             }`}
           >
@@ -187,7 +187,7 @@ export default function ContentEditor() {
         <button
           onClick={save}
           disabled={saving}
-          className="rounded-xl bg-indigo-600 px-5 py-2 text-sm font-medium text-white disabled:opacity-60"
+          className="rounded-xl bg-action px-5 py-2 text-sm font-medium text-white disabled:opacity-60"
         >
           {saving ? "Saving…" : `Save ${section}`}
         </button>
