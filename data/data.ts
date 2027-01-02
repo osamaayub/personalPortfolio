@@ -6,6 +6,7 @@ import ApplyPilot from "@/public/applypilot.jpg";
 import FasanaCafe from "@/public/fasana-cafe.jpg";
 import PostPilot from "@/public/postpilot.jpg";
 import DocChat from "@/public/docchat.jpg";
+import HotelBooking from "@/public/hotel-booking.jpg";
 
 export const links = [
   { name: 'Home', hash: '#home' },
@@ -76,6 +77,15 @@ export const pinnedProjects = [
     imageUrl: FasanaCafe,
     url: 'https://fasana-cafe-ten.vercel.app',
     github: 'https://github.com/osamaayub/fasana-cafe',
+    category: 'fullstack',
+  },
+  {
+    title: 'Hotel Booking: Find a Room, Pick Your Key',
+    description: 'A hotel booking app where guests search by city and dates, pick the exact rooms they want from a rack of room keys, and pay by card or later. Hotel managers get a dashboard with today\'s keys, earnings, rooms and bookings. React and TypeScript frontend on a GraphQL API with Express and MongoDB, server-side checks that stop two guests from booking the same room, JWT sessions, password reset by email, Stripe Checkout, and separate CI/CD pipelines for the client and server. Create a free account to look around.',
+    tags: ['React', 'TypeScript', 'GraphQL', 'Node.js', 'Express', 'MongoDB', 'Tailwind CSS', 'Stripe'],
+    imageUrl: HotelBooking,
+    url: 'https://booking-application-ochre.vercel.app',
+    github: 'https://github.com/osamaayub/BookingApplication',
     category: 'fullstack',
   },
 ] as const;
