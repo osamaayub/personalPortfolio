@@ -176,7 +176,8 @@ export default function ContentEditor() {
       </div>
       <p className="mt-3 text-xs text-gray-500">
         ● means this section is saved in the database. Others show the built-in text. Use **double asterisks** around
-        words in About paragraphs to make them bold.
+        words in About paragraphs to make them bold. In Experience descriptions, each new line becomes a
+        bullet point.
       </p>
 
       <div className="mt-5 rounded-3xl border border-gray-200 bg-white/70 p-5 dark:border-white/10 dark:bg-white/5">
