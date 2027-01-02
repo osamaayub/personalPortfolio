@@ -20,6 +20,7 @@ const imagePaths: Record<string, string> = {
   "PostPilot: AI LinkedIn Post Writer": "/postpilot.jpg",
   "DocChat: Chat With Your PDF": "/docchat.jpg",
   "Fasana Café: Website and Table Booking": "/fasana-cafe.jpg",
+  "Hotel Booking: Find a Room, Pick Your Key": "/hotel-booking.jpg",
 };
 
 export async function POST() {
